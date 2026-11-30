@@ -2,20 +2,20 @@
 sidebar_position: 1
 slug: /courses/books/
 title: Books
-description: Sixteen detailed book summaries, 234 Paul Graham essays, and thirteen country and regional proverb collections across thirteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, artificial intelligence, design, writing, careers, and culture.
+description: Seventeen detailed book summaries, 234 Paul Graham essays, and thirteen country and regional proverb collections across fourteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, artificial intelligence, design, writing, careers, intimacy, and culture.
 ---
 
 # 📚 Books
 
-Sixteen detailed book summaries, 234 Paul Graham essays, and thirteen country
+Seventeen detailed book summaries, 234 Paul Graham essays, and thirteen country
 and regional proverb collections about classic epics, military strategy, economics, company building, product-led growth,
-technology, artificial intelligence, design, writing, careers, culture, and the people who shaped
+technology, artificial intelligence, design, writing, careers, intimacy, culture, and the people who shaped
 consequential organizations. Read straight through for a broad study of
 strategy and leadership, or choose a subject below. Each summary preserves the
 book's reasoning, examples, tensions, and caveats rather than reducing it to a
 list of slogans.
 
-**~72 hr 49 min total** · sixteen book summaries, 234 essays, and thirteen proverb collections across thirteen subjects
+**~73 hr 50 min total** · seventeen book summaries, 234 essays, and thirteen proverb collections across fourteen subjects
 
 ## IKEA · ~1 hr 7 min
 
@@ -158,6 +158,18 @@ all fourteen chapters, conclusion, and appendix, preserving the technical bets,
 research and customer stories, demanding work culture, and unresolved dependence
 on Jensen Huang. Market figures and forecasts belong to the book's reporting
 through 2024, not the present.
+
+## Debra Soh · ~1 hr 1 min
+
+1. [Sextinction: The Decline of Sex and the Future of Intimacy](/courses/books/debra-soh/sextinction) — ~1 hr 1 min
+
+Debra Soh examines the global decline in sexual activity across Millennials,
+Generation Z, and broader society through evolutionary psychology, clinical
+research, interviews, and firsthand tests of modern dating and intimacy
+technologies. The summary covers the introduction, all eight chapters, and
+the conclusion, preserving her arguments, empirical caveats, and critiques of
+dating apps, pornography, AI companions, digital sex work, cosmetic culture,
+sex robots, reproductive technology, and environmental fertility pressures.
 
 ## Reading method
 
