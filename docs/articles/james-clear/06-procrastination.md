@@ -232,6 +232,6 @@ Source: [Procrastination: A Scientific Guide on How to Stop Procrastinating](htt
 
 ## Related in this library
 
-[Good and Bad Procrastination](/courses/books/paul-graham/procrastination)
+[Good and Bad Procrastination](/courses/articles/paul-graham/procrastination)
 offers Paul Graham's different angle: being busy with smaller tasks can crowd
 out the work that matters most.

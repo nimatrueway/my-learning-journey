@@ -2,12 +2,12 @@
 sidebar_position: 1
 slug: /courses/books/
 title: Books
-description: Seventeen detailed book summaries, 234 Paul Graham essays, and thirteen country and regional proverb collections across fourteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, artificial intelligence, design, writing, careers, intimacy, and culture.
+description: Seventeen detailed book summaries and thirteen country and regional proverb collections across fourteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, artificial intelligence, design, writing, careers, intimacy, and culture.
 ---
 
 # 📚 Books
 
-Seventeen detailed book summaries, 234 Paul Graham essays, and thirteen country
+Seventeen detailed book summaries and thirteen country
 and regional proverb collections about classic epics, military strategy, economics, company building, product-led growth,
 technology, artificial intelligence, design, writing, careers, intimacy, culture, and the people who shaped
 consequential organizations. Read straight through for a broad study of
@@ -15,7 +15,7 @@ strategy and leadership, or choose a subject below. Each summary preserves the
 book's reasoning, examples, tensions, and caveats rather than reducing it to a
 list of slogans.
 
-**~73 hr 50 min total** · seventeen book summaries, 234 essays, and thirteen proverb collections across fourteen subjects
+**~25 hr 33 min total** · seventeen book summaries and thirteen proverb collections across fourteen subjects
 
 ## IKEA · ~1 hr 7 min
 
@@ -70,13 +70,6 @@ and the recurring tradeoff between founder wealth and control.
 Wes Bush explains how to choose a free-trial, freemium, demo, or hybrid model;
 align pricing and onboarding around customer outcomes; and improve expansion and
 retention without assuming that free access automatically creates value.
-
-## Paul Graham Essays · ~48 hr 17 min
-
-[Browse all 234 essays](/courses/books/paul-graham), ordered from the newest to
-the earliest. The collection spans startups, technology, programming languages,
-writing, ambition, work, and independent thought. Each page links back to its
-original source.
 
 ## Adam Smith · ~55 min
 
@@ -176,6 +169,5 @@ sex robots, reproductive technology, and environmental fertility pressures.
 Use the summaries to recover an argument, compare authors, or decide which
 original work deserves a deeper read; summaries do not replace the original books.
 Reading times use approximately 200 prose words per minute; the total adds the
-book estimates and the estimates for the full essay and proverb collections. The Paul Graham pages preserve the essay
-text and identify the original source. Claims and judgments belong to the named
+book estimates and the estimates for the full proverb collections. Claims and judgments belong to the named
 authors unless a page explicitly marks a qualification or counterpoint.
