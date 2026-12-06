@@ -12,7 +12,7 @@ function CategoryEntry({item, onClick}: Props & {item: CategoryNavigationItem}) 
         <details>
           <summary>{item.label}</summary>
           <ul className="contentsNestedLinks">
-            {item.href && <li><Link to={item.href} onClick={onClick}>{item.label}</Link></li>}
+            {item.href && <li><Link to={item.href} onClick={onClick}>Overview</Link></li>}
             {item.items.map(child => <CategoryEntry key={child.href ?? child.label} item={child} onClick={onClick} />)}
           </ul>
         </details>

@@ -1,6 +1,13 @@
 import React, {useEffect, useId, useRef, useState, useSyncExternalStore} from 'react';
 import {useColorMode} from '@docusaurus/theme-common';
-import {TOGGLE_THEME_EVENT} from '@site/src/client/events';
+import {TOGGLE_THEME_EVENT, TOGGLE_TOC_EVENT} from '@site/src/client/events';
+import {
+  getScrollHistoryState,
+  scrollBack,
+  scrollForward,
+  subscribeScrollHistory,
+  type ScrollHistoryState,
+} from '@site/src/client/scrollHistory';
 import {
   getOfflineReadingState,
   setOfflineReading,
@@ -9,6 +16,7 @@ import {
 } from '@site/src/pwa/offlineReading';
 
 const SERVER_OFFLINE_STATE: OfflineReadingState = {supported: false, forced: false, preferred: false};
+const SERVER_SCROLL_HISTORY: ScrollHistoryState = {back: 0, forward: 0, backPct: null, forwardPct: null};
 const GITHUB_URL = 'https://github.com/nimatrueway/my-learning-journey';
 
 type Props = {mobile?: boolean};
@@ -32,6 +40,7 @@ export default function SettingsMenu({mobile}: Props): React.ReactElement | null
   const dark = colorMode === 'dark';
   const offline = useSyncExternalStore(subscribeOfflineReading, getOfflineReadingState, () => SERVER_OFFLINE_STATE);
   const offlineOn = offline.forced || offline.preferred;
+  const scrollHistory = useSyncExternalStore(subscribeScrollHistory, getScrollHistoryState, () => SERVER_SCROLL_HISTORY);
 
   useEffect(() => {
     setModes(readModes());
@@ -87,6 +96,48 @@ export default function SettingsMenu({mobile}: Props): React.ReactElement | null
           <li>
             <button type="button" data-reading-action="status" aria-pressed={modes.status}>
               <Check on={modes.status} /><span>Reading status bar</span><kbd>s</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" onClick={() => {
+              setOpen(false);
+              document.dispatchEvent(new CustomEvent(TOGGLE_TOC_EVENT));
+            }}>
+              <Check on={false} /><span>Table of contents</span><kbd>t</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" disabled={scrollHistory.back === 0} onClick={() => {
+              setOpen(false);
+              scrollBack();
+            }}>
+              <Check on={false} />
+              <span>
+                Previous scroll position
+                <small className="settingsMenuHint">
+                  {scrollHistory.back === 0
+                    ? 'Saved when you jump far while reading'
+                    : `Back to ${scrollHistory.backPct}% · ${scrollHistory.back} saved`}
+                </small>
+              </span>
+              <kbd>b</kbd>
+            </button>
+          </li>
+          <li>
+            <button type="button" disabled={scrollHistory.forward === 0} onClick={() => {
+              setOpen(false);
+              scrollForward();
+            }}>
+              <Check on={false} />
+              <span>
+                Next scroll position
+                <small className="settingsMenuHint">
+                  {scrollHistory.forward === 0
+                    ? 'Available after going back'
+                    : `Forward to ${scrollHistory.forwardPct}% · ${scrollHistory.forward} ahead`}
+                </small>
+              </span>
+              <kbd>f</kbd>
             </button>
           </li>
           <li>

@@ -1,5 +1,6 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
-import {TOGGLE_THEME_EVENT} from './events';
+import {TOGGLE_THEME_EVENT, TOGGLE_TOC_EVENT} from './events';
+import {resetScrollHistory, scrollBack, scrollForward} from './scrollHistory';
 
 const ZEN_STORAGE_KEY = 'zen-mode';
 const STATUS_STORAGE_KEY = 'reading-status';
@@ -10,6 +11,7 @@ const COMPLETION_THRESHOLD = 24;
 
 let activeScrollKey: string | null = null;
 let pendingScrollSave: number | null = null;
+let lastScrollHistoryPath: string | null = null;
 
 const getScrollKey = (): string | null => {
   if (!window.location.pathname.includes('/courses/')) return null;
@@ -122,6 +124,12 @@ const scheduleScrollSave = () => {
 };
 
 const restoreScrollPosition = () => {
+  // Scroll-jump history is per page; same-page hash jumps should be recorded, not reset.
+  const path = window.location.pathname + window.location.search;
+  if (path !== lastScrollHistoryPath) {
+    lastScrollHistoryPath = path;
+    resetScrollHistory();
+  }
   activeScrollKey = getScrollKey();
   if (!activeScrollKey || window.location.hash) return;
 
@@ -132,7 +140,10 @@ const restoreScrollPosition = () => {
     const restoringKey = activeScrollKey;
     window.requestAnimationFrame(() => {
       window.requestAnimationFrame(() => {
-        if (activeScrollKey === restoringKey) window.scrollTo(0, storedPosition);
+        if (activeScrollKey !== restoringKey) return;
+        // Re-anchor so the restore itself is not recorded as a scroll jump.
+        resetScrollHistory(storedPosition);
+        window.scrollTo(0, storedPosition);
       });
     });
   } catch {
@@ -206,6 +217,9 @@ const ensureGuide = (): HTMLElement | null => {
         <div class="kbdRow"><kbd>z</kbd><span>toggle zen mode (hide all chrome)</span></div>
         <div class="kbdRow"><kbd>d</kbd><span>toggle dark / light theme</span></div>
         <div class="kbdRow"><kbd>s</kbd><span>toggle reading status bar</span></div>
+        <div class="kbdRow"><kbd>t</kbd><span>table of contents (sections on this page)</span></div>
+        <div class="kbdRow"><kbd>b</kbd><span>jump back to previous scroll position</span></div>
+        <div class="kbdRow"><kbd>f</kbd><span>jump forward again after going back</span></div>
         <div class="kbdRow"><kbd>?</kbd><span>show this guide</span></div>
         <div class="kbdRow"><kbd>esc</kbd><span>close guide / exit zen</span></div>
       </div>`;
@@ -287,6 +301,12 @@ const init = () => {
       toggleTheme();
     } else if (event.key === 's') {
       setStatusBar(!document.documentElement.classList.contains('show-reading-status'));
+    } else if (event.key === 't') {
+      document.dispatchEvent(new CustomEvent(TOGGLE_TOC_EVENT));
+    } else if (event.key === 'b') {
+      scrollBack();
+    } else if (event.key === 'f') {
+      scrollForward();
     } else if (event.key === '?') {
       toggleGuide();
     } else if (event.key === 'Escape') {
