@@ -2,12 +2,12 @@
 sidebar_position: 1
 slug: /courses/books/
 title: Books
-description: Seventeen detailed book summaries and thirteen country and regional proverb collections across fourteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, artificial intelligence, design, writing, careers, intimacy, and culture.
+description: Eighteen detailed book summaries and thirteen country and regional proverb collections across fourteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, Anthropic, artificial intelligence, design, writing, careers, intimacy, and culture.
 ---
 
 # 📚 Books
 
-Seventeen detailed book summaries and thirteen country
+Eighteen detailed book summaries and thirteen country
 and regional proverb collections about classic epics, military strategy, economics, company building, product-led growth,
 technology, artificial intelligence, design, writing, careers, intimacy, culture, and the people who shaped
 consequential organizations. Read straight through for a broad study of
@@ -15,7 +15,7 @@ strategy and leadership, or choose a subject below. Each summary preserves the
 book's reasoning, examples, tensions, and caveats rather than reducing it to a
 list of slogans.
 
-**~25 hr 33 min total** · seventeen book summaries and thirteen proverb collections across fourteen subjects
+**~26 hr 32 min total** · eighteen book summaries and thirteen proverb collections across fourteen subjects
 
 ## IKEA · ~1 hr 7 min
 
@@ -163,6 +163,18 @@ technologies. The summary covers the introduction, all eight chapters, and
 the conclusion, preserving her arguments, empirical caveats, and critiques of
 dating apps, pornography, AI companions, digital sex work, cosmetic culture,
 sex robots, reproductive technology, and environmental fertility pressures.
+
+## Anthropic · ~59 min
+
+1. [The Scaling Curve: Dario Amodei, Anthropic, and the Race to Build and Survive Superintelligence](/courses/books/anthropic/the-scaling-curve) — ~59 min
+
+Claude St. John follows Dario Amodei from physics and neuroscience to the
+discovery of AI scaling laws, GPT-2 and GPT-3, and the founding of Anthropic.
+The summary covers all seventeen chapters and the note on sources, including
+Constitutional AI, interpretability, Claude's character, the Responsible
+Scaling Policy, Amodei's two essays on AI's promise and risks, and debates over
+chips, labor, and model consciousness. Revenue figures, valuations, and
+forecasts belong to the book's reporting through early 2026, not the present.
 
 ## Reading method
 

@@ -1,0 +1,10 @@
+{
+  "label": "14. Anthropic",
+  "position": 14,
+  "collapsed": false,
+  "link": {
+    "type": "generated-index",
+    "slug": "/category/14-anthropic",
+    "description": "Dario Amodei, the scaling laws, and Anthropic's attempt to build frontier AI with safety at its foundation, through Claude St. John's The Scaling Curve."
+  }
+}
