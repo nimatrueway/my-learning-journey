@@ -2,12 +2,12 @@
 sidebar_position: 1
 slug: /courses/books/
 title: Books
-description: Eighteen detailed book summaries and thirteen country and regional proverb collections across fourteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, Anthropic, artificial intelligence, design, writing, careers, intimacy, and culture.
+description: Nineteen detailed book summaries and thirteen country and regional proverb collections across fifteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, Anthropic, the race to AGI, artificial intelligence, design, writing, careers, intimacy, and culture.
 ---
 
 # 📚 Books
 
-Eighteen detailed book summaries and thirteen country
+Nineteen detailed book summaries and thirteen country
 and regional proverb collections about classic epics, military strategy, economics, company building, product-led growth,
 technology, artificial intelligence, design, writing, careers, intimacy, culture, and the people who shaped
 consequential organizations. Read straight through for a broad study of
@@ -15,7 +15,7 @@ strategy and leadership, or choose a subject below. Each summary preserves the
 book's reasoning, examples, tensions, and caveats rather than reducing it to a
 list of slogans.
 
-**~26 hr 32 min total** · eighteen book summaries and thirteen proverb collections across fourteen subjects
+**~27 hr 56 min total** · nineteen book summaries and thirteen proverb collections across fifteen subjects
 
 ## IKEA · ~1 hr 7 min
 
@@ -175,6 +175,19 @@ Constitutional AI, interpretability, Claude's character, the Responsible
 Scaling Policy, Amodei's two essays on AI's promise and risks, and debates over
 chips, labor, and model consciousness. Revenue figures, valuations, and
 forecasts belong to the book's reporting through early 2026, not the present.
+
+## Kevin Roose · ~1 hr 24 min
+
+1. [The AGI Chronicles: The Inside Story of the Race to Create an Artificial Superintelligence](/courses/books/kevin-roose/the-agi-chronicles) — ~1 hr 24 min
+
+Kevin Roose reconstructs the race among OpenAI, Anthropic, and Google DeepMind
+from the 2017 transformer through ChatGPT, Altman's firing and return, reasoning
+models, DeepSeek, the data-center build-out, and the agentic coding tools of
+2026. The summary covers the author's note, prologue, all thirty-eight chapters,
+and the epilogue, keeping track of contested accounts and of Roose's own role
+in the Bing "Sydney" episode. Read it after *The Scaling Curve* for an outside
+reporter's view of the same rivalries. Figures and forecasts belong to the
+book's reporting through mid-2026, not the present.
 
 ## Reading method
 
