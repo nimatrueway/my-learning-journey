@@ -2,6 +2,7 @@
 sidebar_position: 1
 slug: /courses/books/elon-musk/elon-musk
 title: Elon Musk
+sidebar_label: Elon Musk (Ashlee Vance)
 description: Ashlee Vance's biography of Elon Musk and the formative years of Zip2, PayPal, SpaceX, Tesla, and SolarCity.
 ---
 

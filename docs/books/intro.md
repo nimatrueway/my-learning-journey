@@ -2,20 +2,20 @@
 sidebar_position: 1
 slug: /courses/books/
 title: Books
-description: Nineteen detailed book summaries and thirteen country and regional proverb collections across fifteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, Anthropic, the race to AGI, artificial intelligence, design, writing, careers, intimacy, and culture.
+description: Twenty-five detailed book summaries and thirteen country and regional proverb collections across nineteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, Anthropic, the race to AGI, artificial intelligence, the Singularity, Jeff Bezos, the lives of Steve Jobs, Elon Musk, Benjamin Franklin, and Albert Einstein, design, writing, careers, intimacy, and culture.
 ---
 
 # 📚 Books
 
-Nineteen detailed book summaries and thirteen country
+Twenty-five detailed book summaries and thirteen country
 and regional proverb collections about classic epics, military strategy, economics, company building, product-led growth,
-technology, artificial intelligence, design, writing, careers, intimacy, culture, and the people who shaped
+technology, artificial intelligence, science, the American founding, design, writing, careers, intimacy, culture, and the people who shaped
 consequential organizations. Read straight through for a broad study of
 strategy and leadership, or choose a subject below. Each summary preserves the
 book's reasoning, examples, tensions, and caveats rather than reducing it to a
 list of slogans.
 
-**~27 hr 56 min total** · nineteen book summaries and thirteen proverb collections across fifteen subjects
+**~37 hr 45 min total** · twenty-five book summaries and thirteen proverb collections across nineteen subjects
 
 ## IKEA · ~1 hr 7 min
 
@@ -35,21 +35,43 @@ founder's operating philosophy in his own prescriptive terms.
 These summaries move from scaling companies to adapting individual careers and
 then to rebuilding trust between employers and employees.
 
-## Steve Jobs · ~40 min
+## Steve Jobs · ~2 hr 35 min
 
 1. [Return to the Little Kingdom](/courses/books/steve-jobs/return-to-the-little-kingdom) — ~40 min
+2. [Steve Jobs](/courses/books/steve-jobs/steve-jobs) — ~1 hr 55 min
 
 Michael Moritz follows Apple from the histories of Jobs and Wozniak through the
 garage years, rapid growth, professionalization, conflict, decline, and Jobs's
 eventual return.
 
-## Elon Musk · ~43 min
+Walter Isaacson follows Steve Jobs from his adoption and countercultural youth
+through the founding of Apple, the Macintosh, his ouster, NeXT and Pixar, his
+return, and the iMac, iPod, iTunes, iPhone, and iPad, to his final illness. The
+summary covers the introduction and all forty-two chapters, preserving the
+reality distortion field, the fights over design and closed systems, the family
+stories, and Isaacson's verdict on a brilliant and often cruel leader. Moritz
+gives a close-up of Apple's early years; Isaacson tells the whole life. Figures
+belong to the book's reporting through 2011, not the present.
 
-1. [Elon Musk](/courses/books/elon-musk/elon-musk) — ~43 min
+## Elon Musk · ~2 hr 26 min
+
+1. [Elon Musk (Ashlee Vance)](/courses/books/elon-musk/elon-musk) — ~43 min
+2. [Elon Musk (Walter Isaacson)](/courses/books/elon-musk/elon-musk-isaacson) — ~1 hr 43 min
 
 Ashlee Vance traces Musk's childhood and early companies through the formative
 years of SpaceX, Tesla, and SolarCity, including the human costs and contested
 claims surrounding that ambition.
+
+Walter Isaacson follows Elon Musk from a harsh South African childhood through
+Zip2, PayPal, the near-collapse of SpaceX and Tesla in 2008, reusable rockets,
+Starlink, Neuralink, and Optimus, to his takeover of Twitter and the first
+Starship launch in April 2023. The summary covers the prologue and all
+ninety-five chapters, preserving his rules for building rockets and cars, the
+surges and firings, the marriages and estrangements, and Isaacson's verdict that
+Musk's bright and dark strands are tightly woven. Vance's 2015 biography covers
+the formative years through SolarCity; Isaacson carries the story through
+Twitter and Starship. Figures belong to the book's reporting through 2023, not
+the present.
 
 ## Founders and Founding Teams · ~2 hr 56 min
 
@@ -188,6 +210,63 @@ and the epilogue, keeping track of contested accounts and of Roose's own role
 in the Bing "Sydney" episode. Read it after *The Scaling Curve* for an outside
 reporter's view of the same rivalries. Figures and forecasts belong to the
 book's reporting through mid-2026, not the present.
+
+## Ray Kurzweil · ~1 hr 45 min
+
+1. [The Singularity Is Near: When Humans Transcend Biology](/courses/books/ray-kurzweil/the-singularity-is-near) — ~1 hr 45 min
+
+Ray Kurzweil argues that the accelerating growth of information technology will
+let humans merge with nonbiological intelligence, a transformation he calls the
+Singularity and dates to 2045. The summary covers the prologue, all nine
+chapters, the epilogue, and the appendix, preserving his six epochs and law of
+accelerating returns, his estimates of the brain's computing capacity, the
+genetics, nanotechnology, and robotics revolutions and their dangers, the
+imagined dialogues, and his replies to fourteen criticisms. Its dates are
+forecasts made in 2004 and 2005, more than a decade before the AI race traced in
+*The Scaling Curve* and *The AGI Chronicles*.
+
+## Jeff Bezos · ~59 min
+
+1. [Invent and Wander: The Collected Writings of Jeff Bezos](/courses/books/jeff-bezos/invent-and-wander) — ~59 min
+
+Jeff Bezos explains in his own words how Amazon thinks and how he decides, from
+his 1997 shareholder letter to his 2020 statement to Congress. The summary
+covers Walter Isaacson's introduction, the note on sourcing, all twenty-three
+shareholder letters, and all twenty-three pieces of "Life and Work," preserving
+each year's results, the stories behind Marketplace, Prime, Kindle, AWS, and
+Alexa, and ideas such as Day 1, one-way and two-way doors, disagree and commit,
+and wandering. Isaacson, whose biographies of Jobs, Franklin, and Einstein are
+also summarized here, places Bezos in their company. Figures belong to the year
+of each letter or talk, through July 2020, not the present.
+
+## Benjamin Franklin · ~1 hr 40 min
+
+1. [Benjamin Franklin: An American Life](/courses/books/benjamin-franklin/benjamin-franklin) — ~1 hr 40 min
+
+Walter Isaacson follows Benjamin Franklin from runaway Boston apprentice to
+Philadelphia printer, civic founder, electrical experimenter, colonial agent in
+London, revolutionary, envoy in Paris, and delegate to the Constitutional
+Convention. The summary covers all eighteen chapters, from the introductory
+essay on Franklin's self-invention through the epilogue and Isaacson's closing
+balance sheet, preserving Franklin's crafted persona and middle-class values,
+his slow turn from loyal Briton to rebel, his cool relations with his own
+family, and Isaacson's tests of the *Autobiography* against other evidence.
+Currency conversions use 2002 values, and the account of Franklin's legacy runs
+to the book's publication in 2003.
+
+## Albert Einstein · ~1 hr 47 min
+
+1. [Einstein: His Life and Universe](/courses/books/albert-einstein/einstein) — ~1 hr 47 min
+
+Walter Isaacson follows Albert Einstein from a slow-talking boy in Munich
+through the Bern patent office, the miracle year of 1905, general relativity,
+and world fame, to exile from Nazi Germany and two decades in Princeton. The
+summary covers all twenty-five chapters and the epilogue, preserving the thought
+experiments behind his theories, his debates with Bohr over quantum mechanics,
+his long search for a unified field theory, his difficult marriages and sons,
+and his politics of pacifism, Zionism, world government, and opposition to
+McCarthyism. Isaacson wrote in 2007 with the full Einstein papers, and his
+statements about current science belong to that vantage point, not the present.
 
 ## Reading method
 
