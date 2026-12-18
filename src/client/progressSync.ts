@@ -10,7 +10,7 @@ export const SYNC_APPLIED_EVENT = 'reading-sync-applied';
 
 const CONFIG_KEY = 'progress-sync:config';
 const STATE_KEY = 'progress-sync:state';
-const GIST_FILE = 'my-learning-journey-progress.json';
+export const GIST_FILE = 'my-learning-journey-progress.json';
 const API = 'https://api.github.com';
 const SYNCED_PREFIXES = ['reading-progress:', 'reading-complete:', 'reading-scroll:'];
 const RECENT_MODULES_KEY = 'recent-modules';

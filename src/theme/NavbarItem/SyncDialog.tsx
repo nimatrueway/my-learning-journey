@@ -1,6 +1,6 @@
 import React, {useEffect, useId, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {connectSync, disconnectSync, syncNow, type SyncStatus} from '@site/src/client/progressSync';
+import {connectSync, disconnectSync, GIST_FILE, syncNow, type SyncStatus} from '@site/src/client/progressSync';
 
 const NEW_GIST_URL = 'https://gist.github.com/';
 const NEW_TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
@@ -100,7 +100,7 @@ export default function SyncDialog({sync, onClose}: Props): React.ReactElement {
                 <div className="syncDialogHelp">
                   <ol>
                     <li>Sign in to GitHub and open <a href={NEW_GIST_URL} target="_blank" rel="noopener noreferrer">gist.github.com</a>.</li>
-                    <li>In <em>Filename including extension</em>, type <code>reading-progress.json</code>.</li>
+                    <li>In <em>Filename including extension</em>, type <code>{GIST_FILE}</code>.</li>
                     <li>In the big text box, type <code>{'{}'}</code>. GitHub won't save an empty gist; the site replaces this content.</li>
                     <li>Click <strong>Create secret gist</strong>. If the green button says <em>Create public gist</em>, use its ▾ arrow to switch it to secret first. Public gists are refused.</li>
                     <li>
