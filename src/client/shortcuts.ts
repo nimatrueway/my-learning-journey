@@ -1,6 +1,7 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import {TOGGLE_THEME_EVENT, TOGGLE_TOC_EVENT} from './events';
 import {SYNC_APPLIED_EVENT} from './progressSync';
+import {anchorOffset, captureAnchor, parseAnchor} from './readingAnchor';
 import {resetScrollHistory, scrollBack, scrollForward} from './scrollHistory';
 
 const ZEN_STORAGE_KEY = 'zen-mode';
@@ -9,10 +10,13 @@ const SCROLL_STORAGE_PREFIX = 'reading-scroll:';
 const COMPLETION_STORAGE_PREFIX = 'reading-complete:';
 const PROGRESS_STORAGE_PREFIX = 'reading-progress:';
 const COMPLETION_THRESHOLD = 24;
+const LAYOUT_SETTLE_MS = 5000;
+const USER_SCROLL_EVENTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
 
 let activeScrollKey: string | null = null;
 let pendingScrollSave: number | null = null;
 let lastScrollHistoryPath: string | null = null;
+let stopSettling: (() => void) | null = null;
 
 const getScrollKey = (): string | null => {
   if (!window.location.pathname.includes('/courses/')) return null;
@@ -109,7 +113,9 @@ const refreshCompletionIndicators = () => {
 const saveScrollPosition = () => {
   if (!activeScrollKey) return;
   try {
-    localStorage.setItem(activeScrollKey, String(window.scrollY));
+    // Pixels only when there's no text to anchor to, such as above the first paragraph.
+    const anchor = captureAnchor();
+    localStorage.setItem(activeScrollKey, anchor ? JSON.stringify(anchor) : String(window.scrollY));
   } catch {
     // storage unavailable; the browser keeps its session-only behavior
   }
@@ -124,7 +130,48 @@ const scheduleScrollSave = () => {
   });
 };
 
+const readStoredScroll = (key: string): string | null => {
+  try {
+    return localStorage.getItem(key);
+  } catch {
+    return null;
+  }
+};
+
+const storedScrollOffset = (stored: string): number | null => {
+  const anchor = parseAnchor(stored);
+  if (anchor) return anchorOffset(anchor);
+  const pixels = Number(stored);
+  return Number.isFinite(pixels) && pixels >= 0 ? pixels : null;
+};
+
+/**
+ * Applies a restore, then applies it again whenever the content changes height while
+ * images, fonts and math load, until the reader scrolls or the time limit passes.
+ */
+const settleRestore = (apply: () => void) => {
+  let observer: ResizeObserver | null = null;
+  let frame = window.requestAnimationFrame(() => {
+    frame = window.requestAnimationFrame(() => {
+      apply();
+      observer = new ResizeObserver(apply);
+      observer.observe(document.querySelector('.theme-doc-markdown') ?? document.body);
+    });
+  });
+  const stop = () => {
+    window.cancelAnimationFrame(frame);
+    window.clearTimeout(timer);
+    observer?.disconnect();
+    USER_SCROLL_EVENTS.forEach((type) => window.removeEventListener(type, stop, true));
+    if (stopSettling === stop) stopSettling = null;
+  };
+  const timer = window.setTimeout(stop, LAYOUT_SETTLE_MS);
+  USER_SCROLL_EVENTS.forEach((type) => window.addEventListener(type, stop, {capture: true, passive: true}));
+  stopSettling = stop;
+};
+
 const restoreScrollPosition = () => {
+  stopSettling?.();
   // Scroll-jump history is per page; same-page hash jumps should be recorded, not reset.
   const path = window.location.pathname + window.location.search;
   if (path !== lastScrollHistoryPath) {
@@ -134,22 +181,18 @@ const restoreScrollPosition = () => {
   activeScrollKey = getScrollKey();
   if (!activeScrollKey || window.location.hash) return;
 
-  try {
-    const storedPosition = Number(localStorage.getItem(activeScrollKey));
-    if (!Number.isFinite(storedPosition) || storedPosition < 0) return;
+  const restoringKey = activeScrollKey;
+  const stored = readStoredScroll(restoringKey);
+  if (stored === null) return;
 
-    const restoringKey = activeScrollKey;
-    window.requestAnimationFrame(() => {
-      window.requestAnimationFrame(() => {
-        if (activeScrollKey !== restoringKey) return;
-        // Re-anchor so the restore itself is not recorded as a scroll jump.
-        resetScrollHistory(storedPosition);
-        window.scrollTo(0, storedPosition);
-      });
-    });
-  } catch {
-    // storage unavailable; leave the current position unchanged
-  }
+  settleRestore(() => {
+    if (activeScrollKey !== restoringKey) return;
+    const target = storedScrollOffset(stored);
+    if (target === null || Math.abs(target - window.scrollY) < 1) return;
+    // Re-anchor so the restore itself is not recorded as a scroll jump.
+    resetScrollHistory(target);
+    window.scrollTo(0, target);
+  });
 };
 
 const readStored = (key: string): boolean => {
