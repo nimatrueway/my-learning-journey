@@ -14,8 +14,11 @@ import {
   subscribeOfflineReading,
   type OfflineReadingState,
 } from '@site/src/pwa/offlineReading';
+import {getSyncStatus, subscribeSyncStatus, type SyncStatus} from '@site/src/client/progressSync';
+import SyncDialog from './SyncDialog';
 
 const SERVER_OFFLINE_STATE: OfflineReadingState = {supported: false, forced: false, preferred: false};
+const SERVER_SYNC_STATUS: SyncStatus = {connected: false, login: null, gistId: null, busy: false, lastSyncedAt: null, error: null};
 const SERVER_SCROLL_HISTORY: ScrollHistoryState = {back: 0, forward: 0, backPct: null, forwardPct: null};
 const GITHUB_URL = 'https://github.com/nimatrueway/my-learning-journey';
 
@@ -30,9 +33,18 @@ function Check({on}: {on: boolean}) {
   return <span className="settingsMenuCheck" aria-hidden="true">{on ? '✓' : ''}</span>;
 }
 
+function syncHint(sync: SyncStatus): string {
+  if (sync.busy) return 'Syncing…';
+  if (sync.error) return sync.error;
+  if (!sync.connected) return 'Off · uses your own secret GitHub gist';
+  const when = sync.lastSyncedAt ? ` · last synced ${new Date(sync.lastSyncedAt).toLocaleTimeString()}` : '';
+  return `Connected as ${sync.login}${when}`;
+}
+
 export default function SettingsMenu({mobile}: Props): React.ReactElement | null {
   const {colorMode, setColorMode} = useColorMode();
   const [open, setOpen] = useState(false);
+  const [syncDialogOpen, setSyncDialogOpen] = useState(false);
   const [modes, setModes] = useState({zen: false, status: false});
   const rootRef = useRef<HTMLLIElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -41,6 +53,7 @@ export default function SettingsMenu({mobile}: Props): React.ReactElement | null
   const offline = useSyncExternalStore(subscribeOfflineReading, getOfflineReadingState, () => SERVER_OFFLINE_STATE);
   const offlineOn = offline.forced || offline.preferred;
   const scrollHistory = useSyncExternalStore(subscribeScrollHistory, getScrollHistoryState, () => SERVER_SCROLL_HISTORY);
+  const sync = useSyncExternalStore(subscribeSyncStatus, getSyncStatus, () => SERVER_SYNC_STATUS);
 
   useEffect(() => {
     setModes(readModes());
@@ -150,6 +163,18 @@ export default function SettingsMenu({mobile}: Props): React.ReactElement | null
               <Check on={false} /><span>Keyboard shortcuts</span><kbd>?</kbd>
             </button>
           </li>
+          <li>
+            <button type="button" aria-pressed={sync.connected} aria-describedby={`${panelId}-sync`} onClick={() => {
+              setOpen(false);
+              setSyncDialogOpen(true);
+            }}>
+              <Check on={sync.connected} />
+              <span>
+                Sync progress across devices
+                <small id={`${panelId}-sync`} className="settingsMenuHint">{syncHint(sync)}</small>
+              </span>
+            </button>
+          </li>
           {offline.supported && (
             <li>
               <button type="button" aria-pressed={offlineOn} disabled={offline.forced}
@@ -172,6 +197,7 @@ export default function SettingsMenu({mobile}: Props): React.ReactElement | null
           </li>
         </ul>
       </div>
+      {syncDialogOpen && <SyncDialog sync={sync} onClose={() => setSyncDialogOpen(false)} />}
     </li>
   );
 }

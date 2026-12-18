@@ -25,6 +25,7 @@ const config: Config = {
 
   clientModules: [
     require.resolve('./src/client/shortcuts.ts'),
+    require.resolve('./src/client/progressSync.ts'),
     require.resolve('./src/client/pwaUpdate.ts'),
   ],
 

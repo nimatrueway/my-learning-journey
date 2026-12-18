@@ -1,5 +1,6 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import {TOGGLE_THEME_EVENT, TOGGLE_TOC_EVENT} from './events';
+import {SYNC_APPLIED_EVENT} from './progressSync';
 import {resetScrollHistory, scrollBack, scrollForward} from './scrollHistory';
 
 const ZEN_STORAGE_KEY = 'zen-mode';
@@ -245,6 +246,15 @@ const init = () => {
 
   window.addEventListener('scroll', scheduleScrollSave, {passive: true});
   window.addEventListener('pagehide', saveScrollPosition);
+  window.addEventListener(SYNC_APPLIED_EVENT, (event) => {
+    const {keys} = (event as CustomEvent<{keys: string[]}>).detail;
+    if (activeScrollKey && keys.includes(activeScrollKey)) {
+      // Another device read further on this page; jump to its position.
+      lastScrollHistoryPath = null;
+      restoreScrollPosition();
+    }
+    refreshCompletionIndicators();
+  });
 
   document.addEventListener(
     'click',
