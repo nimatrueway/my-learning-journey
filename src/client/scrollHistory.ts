@@ -1,4 +1,5 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import {anchorOffset, captureAnchor, type ReadingAnchor} from './readingAnchor';
 
 /** A move counts as a jump once it lands this far from the last reading pause. */
 const JUMP_VIEWPORTS = 1.2;
@@ -16,14 +17,20 @@ export type ScrollHistoryState = {
 };
 
 // Browser-style history: a list of reading pauses plus a cursor on the current one.
-let entries: number[] = ExecutionEnvironment.canUseDOM ? [0] : [];
+// Pauses are places in the text, so they still point at the same paragraph after the text reflows.
+type Pause = {anchor: ReadingAnchor | null; y: number};
+
+let entries: Pause[] = ExecutionEnvironment.canUseDOM ? [{anchor: null, y: 0}] : [];
 let index = ExecutionEnvironment.canUseDOM ? 0 : -1;
 let idleTimer: number | null = null;
 let suppressRecord = false;
 let state: ScrollHistoryState = {back: 0, forward: 0, backPct: null, forwardPct: null};
 const listeners = new Set<() => void>();
 
-const current = (): number => entries[index] ?? 0;
+const here = (): Pause => ({anchor: captureAnchor(), y: window.scrollY});
+// Pixels only when there was no text to anchor to, such as above the first paragraph.
+const offset = (pause: Pause): number => (pause.anchor && anchorOffset(pause.anchor)) ?? pause.y;
+const current = (): number => (entries[index] ? offset(entries[index]) : 0);
 
 const pagePercent = (y: number): number => {
   const max = document.documentElement.scrollHeight - window.innerHeight;
@@ -36,8 +43,8 @@ const publish = () => {
   state = {
     back,
     forward,
-    backPct: back > 0 ? pagePercent(entries[index - 1]) : null,
-    forwardPct: forward > 0 ? pagePercent(entries[index + 1]) : null,
+    backPct: back > 0 ? pagePercent(offset(entries[index - 1])) : null,
+    forwardPct: forward > 0 ? pagePercent(offset(entries[index + 1])) : null,
   };
   listeners.forEach(listener => listener());
 };
@@ -55,7 +62,7 @@ const recordPause = () => {
   const threshold = Math.max(window.innerHeight * JUMP_VIEWPORTS, MIN_JUMP_PX);
   if (Math.abs(y - current()) < threshold) return;
   entries = entries.slice(0, index + 1);
-  entries.push(y);
+  entries.push(here());
   if (entries.length > HISTORY_LIMIT) entries.shift();
   index = entries.length - 1;
   publish();
@@ -75,7 +82,7 @@ const jump = (step: number): void => {
   const next = index + step;
   if (next < 0 || next >= entries.length) return;
   index = next;
-  const target = entries[index];
+  const target = offset(entries[index]);
   // Only suppress when the jump will actually fire scroll events to settle.
   suppressRecord = target !== window.scrollY;
   window.scrollTo(0, target);
@@ -88,13 +95,13 @@ export const scrollBack = (): void => jump(-1);
 /** After going back, move forward again through the recorded positions. */
 export const scrollForward = (): void => jump(1);
 
-/** History is per page; call after navigation and when anchoring a programmatic restore. */
-export const resetScrollHistory = (position?: number): void => {
+/** History is per page; call after navigation, and after a programmatic restore has scrolled. */
+export const resetScrollHistory = (): void => {
   if (idleTimer !== null) {
     window.clearTimeout(idleTimer);
     idleTimer = null;
   }
-  entries = [position ?? window.scrollY];
+  entries = [here()];
   index = 0;
   suppressRecord = false;
   publish();

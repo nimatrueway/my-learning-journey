@@ -1,7 +1,7 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import {TOGGLE_THEME_EVENT, TOGGLE_TOC_EVENT} from './events';
 import {SYNC_APPLIED_EVENT} from './progressSync';
-import {anchorOffset, captureAnchor, parseAnchor} from './readingAnchor';
+import {anchorOffset, captureAnchor, parseAnchor, type ReadingAnchor} from './readingAnchor';
 import {resetScrollHistory, scrollBack, scrollForward} from './scrollHistory';
 
 const ZEN_STORAGE_KEY = 'zen-mode';
@@ -17,6 +17,10 @@ let activeScrollKey: string | null = null;
 let pendingScrollSave: number | null = null;
 let lastScrollHistoryPath: string | null = null;
 let stopSettling: (() => void) | null = null;
+// Where the reader is in the text, so a reflow can bring them back to it.
+let viewAnchor: ReadingAnchor | null = null;
+let contentWidth = 0;
+let reflowObserver: ResizeObserver | null = null;
 
 const getScrollKey = (): string | null => {
   if (!window.location.pathname.includes('/courses/')) return null;
@@ -110,22 +114,49 @@ const refreshCompletionIndicators = () => {
   });
 };
 
-const saveScrollPosition = () => {
+const saveScrollPosition = (anchor: ReadingAnchor | null = captureAnchor()) => {
   if (!activeScrollKey) return;
   try {
     // Pixels only when there's no text to anchor to, such as above the first paragraph.
-    const anchor = captureAnchor();
     localStorage.setItem(activeScrollKey, anchor ? JSON.stringify(anchor) : String(window.scrollY));
   } catch {
     // storage unavailable; the browser keeps its session-only behavior
   }
 };
 
+/**
+ * Text reflows when the content column changes width (window resize, phone rotation, zen mode,
+ * hiding the sidebar), which moves every paragraph; scroll back to the text the reader was on.
+ * Height-only changes, like a mobile address bar hiding, don't reflow and are left alone.
+ * Returns true when the width changed, so the caller doesn't record the position from before the fix.
+ */
+const keepPositionOnReflow = (): boolean => {
+  const width = document.querySelector('.theme-doc-markdown')?.clientWidth ?? 0;
+  if (width === contentWidth) return false;
+  contentWidth = width;
+  const target = viewAnchor ? anchorOffset(viewAnchor) : null;
+  if (target !== null && Math.abs(target - window.scrollY) >= 1) window.scrollTo(0, target);
+  return true;
+};
+
+const watchReflow = () => {
+  reflowObserver?.disconnect();
+  const content = document.querySelector('.theme-doc-markdown');
+  viewAnchor = captureAnchor();
+  contentWidth = content?.clientWidth ?? 0;
+  if (!content) return;
+  reflowObserver = new ResizeObserver(() => keepPositionOnReflow());
+  reflowObserver.observe(content);
+};
+
 const scheduleScrollSave = () => {
   if (pendingScrollSave !== null) return;
   pendingScrollSave = window.requestAnimationFrame(() => {
     pendingScrollSave = null;
-    saveScrollPosition();
+    // A scroll caused by a reflow lands on the wrong text; put the reader back before recording anything.
+    if (keepPositionOnReflow()) return;
+    viewAnchor = captureAnchor();
+    saveScrollPosition(viewAnchor);
     updateCurrentPageProgress();
   });
 };
@@ -178,6 +209,7 @@ const restoreScrollPosition = () => {
     lastScrollHistoryPath = path;
     resetScrollHistory();
   }
+  watchReflow();
   activeScrollKey = getScrollKey();
   if (!activeScrollKey || window.location.hash) return;
 
@@ -189,9 +221,9 @@ const restoreScrollPosition = () => {
     if (activeScrollKey !== restoringKey) return;
     const target = storedScrollOffset(stored);
     if (target === null || Math.abs(target - window.scrollY) < 1) return;
-    // Re-anchor so the restore itself is not recorded as a scroll jump.
-    resetScrollHistory(target);
     window.scrollTo(0, target);
+    // Re-anchor so the restore itself is not recorded as a scroll jump.
+    resetScrollHistory();
   });
 };
 
@@ -288,7 +320,7 @@ const init = () => {
   syncModeButtons();
 
   window.addEventListener('scroll', scheduleScrollSave, {passive: true});
-  window.addEventListener('pagehide', saveScrollPosition);
+  window.addEventListener('pagehide', () => saveScrollPosition());
   window.addEventListener(SYNC_APPLIED_EVENT, (event) => {
     const {keys} = (event as CustomEvent<{keys: string[]}>).detail;
     if (activeScrollKey && keys.includes(activeScrollKey)) {
