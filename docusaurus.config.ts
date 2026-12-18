@@ -96,8 +96,9 @@ const config: Config = {
     },
     colorMode: {
       defaultMode: 'dark',
-      // The theme switch lives in the navbar settings menu.
-      disableSwitch: true,
+      // Keep the switch enabled so a chosen theme is saved on this device; the toggle UI is
+      // replaced by the navbar settings menu (src/theme/Navbar/ColorModeToggle).
+      disableSwitch: false,
       respectPrefersColorScheme: false,
     },
     navbar: {
