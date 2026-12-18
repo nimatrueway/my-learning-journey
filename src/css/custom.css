@@ -1132,6 +1132,8 @@ kbd {
 
 .syncDialog {
   width: min(30rem, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
   padding: 1.25rem 1.5rem 1.5rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-top: 3px solid var(--ifm-color-primary);
@@ -1165,10 +1167,6 @@ kbd {
   font-size: 0.88rem;
 }
 
-.syncDialogField span {
-  font-weight: 600;
-}
-
 .syncDialogField input {
   width: 100%;
   padding: 0.45rem 0.6rem;
@@ -1199,4 +1197,61 @@ kbd {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
+}
+
+.syncDialogLabel {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.syncDialogLabel label {
+  font-weight: 600;
+}
+
+.syncDialogHelpToggle {
+  display: inline-grid;
+  width: 1.2rem;
+  height: 1.2rem;
+  place-items: center;
+  padding: 0;
+  color: var(--ifm-color-primary);
+  border: 1px solid var(--ifm-color-primary);
+  border-radius: 50%;
+  background: transparent;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.syncDialogHelpToggle[aria-expanded='true'] {
+  color: var(--ifm-background-surface-color);
+  background: var(--ifm-color-primary);
+}
+
+.syncDialogField code {
+  font-size: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.syncDialogHelp {
+  margin-top: 0.35rem;
+  padding: 0.6rem 0.8rem;
+  border-left: 3px solid var(--ifm-color-primary);
+  background: var(--ifm-color-emphasis-100);
+  font-size: 0.8rem;
+}
+
+.syncDialogHelp p {
+  margin: 0 0 0.35rem;
+}
+
+.syncDialogHelp ol {
+  margin: 0 0 0.5rem;
+  padding-left: 1.2rem;
+}
+
+.syncDialogHelp li {
+  margin-bottom: 0.25rem;
 }
