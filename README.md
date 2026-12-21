@@ -48,6 +48,29 @@ page and application assets; byte-progress UI is available after loading that re
 Run `node --test scripts/pwa-update.test.mjs scripts/pwa-worker.test.mjs` to check
 changed-byte accounting, streaming progress, and the notice lifecycle.
 
+## Reading and sync
+
+Open **Settings → Sync progress across devices** and use the same secret GitHub Gist
+in each browser. The dialog shows the last successful check, the last upload and
+any pending changes. Give each browser a name, for example `Laptop` and `Phone`.
+Theme, zen mode and the reading status bar stay local to that browser.
+
+- Each browser writes only its own `progress-<device ID>.json` file. The original
+  `my-learning-journey-progress.json` and older local bookmarks are imported automatically.
+  Update all devices: older versions only know how to read the original file.
+- The resume position follows the text across screen sizes. If you finish a book and
+  go back to chapter 3, it stays complete and resumes in chapter 3. Use **Reset page
+  progress** to clear completion and return to the start on all synced devices.
+- The reader saves when you pause, checks for changes when you return and retries failed
+  uploads. Offline edits stay in the browser until GitHub acknowledges them. Allow a
+  few seconds for a handoff, or use **Sync now** before switching devices.
+- If both devices read independently, the furthest of the independent bookmarks is
+  suggested. **Saved positions on this page** lets you choose either one. During
+  active reading a notice offers **Continue there** and **Stay here**.
+
+Run `node --test scripts/reading-progress.test.mjs` for the sync tests. They use
+an in-memory Gist and simulated time, and need no GitHub account.
+
 ## Add a course
 
 The source folders mirror the Contents navigation: `docs/courses/`, `docs/books/`,

@@ -673,6 +673,9 @@ html.show-reading-status #reading-status {
   right: 0;
   z-index: 300;
   min-width: 15rem;
+  max-height: calc(100dvh - var(--ifm-navbar-height) - 1.25rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 0.3rem 0;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-radius: 3px;
@@ -1134,6 +1137,7 @@ kbd {
   width: min(30rem, 92vw);
   max-height: 90vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 1.25rem 1.5rem 1.5rem;
   border: 1px solid var(--ifm-color-emphasis-300);
   border-top: 3px solid var(--ifm-color-primary);
@@ -1197,6 +1201,53 @@ kbd {
   display: flex;
   justify-content: flex-end;
   gap: 0.5rem;
+}
+
+.syncDialogActions input {
+  flex: 1;
+  min-width: 0;
+}
+
+.syncDeviceRow {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.3rem 0;
+  border-top: 1px solid var(--ifm-color-emphasis-200);
+  overflow-wrap: anywhere;
+}
+
+.syncDialogField .button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.readingPositionNotice {
+  position: fixed;
+  right: 1rem;
+  bottom: max(4rem, env(safe-area-inset-bottom));
+  z-index: 320;
+  width: min(25rem, calc(100vw - 2rem));
+  padding: 1rem;
+  background: var(--ifm-background-surface-color);
+  border: 1px solid var(--ifm-color-emphasis-300);
+  border-left: 3px solid var(--ifm-color-primary);
+  box-shadow: var(--ifm-global-shadow-md);
+  font-size: 0.9rem;
+}
+
+.readingPositionNotice p {
+  display: grid;
+  margin-bottom: 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.readingPositionNotice span {
+  font-size: 0.82rem;
+  color: var(--ifm-color-emphasis-700);
+}
+
+.readingPositionNotice .syncDialogActions {
+  flex-wrap: wrap;
 }
 
 .syncDialogLabel {

@@ -4,20 +4,14 @@ import {useDocsSidebar} from '@docusaurus/plugin-content-docs/client';
 import type {PropSidebarItem, PropSidebarItemCategory} from '@docusaurus/plugin-content-docs';
 import {recordRecentModule} from './RecentModules';
 import {useJamesClearVisit} from './ArticlesNewBadge';
+import {pageProgress} from '../client/progressStore';
+import {capturePoint} from '../client/readingAnchor';
+import {displayPercent} from '../client/progressMerge';
 
 const normalize = (path: string) => path.replace(/\/+$/, '');
 
 type FlatItem = {href: string; label: string};
 type CategoryProgress = {href: string; completed: number; percent: number; total: number};
-
-const completionKey = (href: string): string => `reading-complete:${normalize(href)}`;
-const progressKey = (href: string): string => `reading-progress:${normalize(href)}`;
-
-function pageProgress(href: string): number {
-  const stored = localStorage.getItem(progressKey(href));
-  if (stored !== null) return Math.max(0, Math.min(100, Number(stored) || 0));
-  return localStorage.getItem(completionKey(href)) === '1' ? 100 : 0;
-}
 
 function leafPaths(items: PropSidebarItem[]): string[] {
   return items.flatMap((item) => {
@@ -117,9 +111,7 @@ function useScrollPosition(pathname: string): {section: string | null; pagePct: 
     let ticking = false;
     const measure = () => {
       ticking = false;
-      const doc = document.documentElement;
-      const max = doc.scrollHeight - doc.clientHeight;
-      setPagePct(max > 0 ? Math.min(100, Math.round((window.scrollY / max) * 100)) : 100);
+      setPagePct(displayPercent(capturePoint().percent));
       let current: HTMLElement | null = null;
       for (const heading of headings) {
         if (heading.getBoundingClientRect().top <= 120) current = heading;
@@ -157,11 +149,9 @@ export default function ReadingStatus(): React.ReactElement | null {
     const update = () => updateSidebarProgress(sidebar.items);
     const frame = requestAnimationFrame(update);
     window.addEventListener('reading-progress-updated', update);
-    window.addEventListener('storage', update);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener('reading-progress-updated', update);
-      window.removeEventListener('storage', update);
     };
   }, [pathname, sidebar]);
 

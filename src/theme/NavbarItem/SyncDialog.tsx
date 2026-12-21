@@ -1,6 +1,10 @@
-import React, {useEffect, useId, useRef, useState} from 'react';
+import React, {useEffect, useId, useRef, useState, useSyncExternalStore} from 'react';
 import {createPortal} from 'react-dom';
-import {connectSync, disconnectSync, GIST_FILE, syncNow, type SyncStatus} from '@site/src/client/progressSync';
+import {connectSync, disconnectSync, syncLabel, syncNow, type SyncStatus} from '@site/src/client/progressSync';
+import {GIST_FILE} from '@site/src/client/gistTransport';
+import {renameDevice} from '@site/src/client/progressStore';
+import {displayPercent, LEGACY_ID} from '@site/src/client/progressMerge';
+import {choosePosition, getReaderStatus, SERVER_READER_STATUS, subscribeReader} from '@site/src/client/readingSession';
 
 const NEW_GIST_URL = 'https://gist.github.com/';
 const NEW_TOKEN_URL = 'https://github.com/settings/personal-access-tokens/new';
@@ -17,6 +21,66 @@ function HelpToggle({open, label, onClick}: {open: boolean; label: string; onCli
 }
 
 type Props = {sync: SyncStatus; onClose: () => void};
+
+const when = (time: number | null) => time ? new Date(time).toLocaleString() : 'Never';
+
+function DeviceProgress({sync, onClose}: Props) {
+  const reader = useSyncExternalStore(subscribeReader, getReaderStatus, () => SERVER_READER_STATUS);
+  const mine = sync.devices[0];
+  const [name, setName] = useState(mine?.name ?? '');
+  if (!mine) return null;
+  return (
+    <>
+      <div role="status" className="syncDialogText">
+        <strong>{syncLabel(sync)}</strong>
+        {sync.pending && !sync.error && ' · Changes waiting to upload'}
+        <div className="syncDialogMuted">Last uploaded: {when(sync.uploadedAt)}<br />Last checked: {when(sync.checkedAt)}</div>
+        {sync.error && (
+          <div className="syncDialogError">{sync.error} {sync.retryAt ? `Retry scheduled for ${when(sync.retryAt)}.` : ''}</div>
+        )}
+      </div>
+      <form className="syncDialogField" onSubmit={event => {
+        event.preventDefault();
+        void renameDevice(name);
+      }}>
+        <label htmlFor="readerDeviceName">This device</label>
+        <div className="syncDialogActions">
+          <input id="readerDeviceName" type="text" maxLength={40} value={name} required onChange={event => setName(event.target.value)} />
+          <button className="button button--secondary" type="submit" disabled={!name.trim() || name.trim() === mine.name}>Rename</button>
+        </div>
+      </form>
+      <div className="syncDialogField">
+        <strong>Connected devices</strong>
+        {sync.devices.map(device => {
+          const last = Object.values(device.pages).sort((a, b) => b.lastReadAt - a.lastReadAt)[0];
+          return (
+            <div key={device.deviceId} className="syncDeviceRow">
+              <span>{device.name}{device === mine && ' (this browser)'}</span>
+              <small>{last ? `${last.title} · ${displayPercent(last.percent)}%${last.lastReadAt ? ` · ${when(last.lastReadAt)}` : ''}` : 'No reading yet'}</small>
+            </div>
+          );
+        })}
+      </div>
+      {reader.choices.length > 1 && (
+        <div className="syncDialogField">
+          <strong>Saved positions on this page</strong>
+          <small>Pick a position to continue there on all devices. Your furthest progress stays saved.</small>
+          {reader.choices.map(choice => {
+            const device = sync.devices.find(d => d.deviceId === choice.deviceId);
+            return (
+              <button type="button" className="button button--secondary" key={choice.deviceId} onClick={() => {
+                void choosePosition(choice);
+                onClose();
+              }}>
+                {choice.deviceId === LEGACY_ID ? 'Previous bookmark' : device?.name} · {displayPercent(choice.percent)}%
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </>
+  );
+}
 
 export default function SyncDialog({sync, onClose}: Props): React.ReactElement {
   const [gistUrl, setGistUrl] = useState('');
@@ -63,10 +127,7 @@ export default function SyncDialog({sync, onClose}: Props): React.ReactElement {
               Syncing as <strong>{sync.login}</strong> with gist{' '}
               <a href={`${NEW_GIST_URL}${sync.gistId}`} target="_blank" rel="noopener noreferrer">{sync.gistId}</a>.
             </p>
-            <p className="syncDialogText syncDialogMuted">
-              {sync.error
-                ?? (sync.lastSyncedAt ? `Last synced at ${new Date(sync.lastSyncedAt).toLocaleTimeString()}.` : 'Not synced yet.')}
-            </p>
+            <DeviceProgress sync={sync} onClose={onClose} />
             <div className="syncDialogActions">
               <button type="button" className="button button--secondary" onClick={() => {
                 if (window.confirm('Stop syncing on this device? Progress here and in the gist is kept.')) {
@@ -76,7 +137,7 @@ export default function SyncDialog({sync, onClose}: Props): React.ReactElement {
               }}>
                 Disable sync
               </button>
-              <button type="button" className="button button--primary" disabled={sync.busy} onClick={() => void syncNow('pull')}>
+              <button type="button" className="button button--primary" disabled={sync.busy || sync.offline} onClick={() => void syncNow()}>
                 {sync.busy ? 'Syncing…' : 'Sync now'}
               </button>
             </div>
@@ -84,7 +145,7 @@ export default function SyncDialog({sync, onClose}: Props): React.ReactElement {
         ) : (
           <form onSubmit={(event) => void submit(event)}>
             <p className="syncDialogText syncDialogMuted">
-              Keeps your reading progress the same on every device. Use the same gist and token on each one.
+              Use the same secret gist on each device. Each browser saves its bookmarks in a separate file.
             </p>
             <div className="syncDialogField">
               <div className="syncDialogLabel">
@@ -101,7 +162,7 @@ export default function SyncDialog({sync, onClose}: Props): React.ReactElement {
                   <ol>
                     <li>Sign in to GitHub and open <a href={NEW_GIST_URL} target="_blank" rel="noopener noreferrer">gist.github.com</a>.</li>
                     <li>In <em>Filename including extension</em>, type <code>{GIST_FILE}</code>.</li>
-                    <li>In the big text box, type <code>{'{}'}</code>. GitHub won't save an empty gist; the site replaces this content.</li>
+                    <li>In the big text box, type <code>{'{}'}</code>. GitHub needs initial content. The site leaves this file intact and adds a file for each device.</li>
                     <li>Click <strong>Create secret gist</strong>. If the green button says <em>Create public gist</em>, use its ▾ arrow to switch it to secret first. Public gists are refused.</li>
                     <li>
                       Copy the address from your browser's address bar. It looks like{' '}

@@ -2,19 +2,12 @@ import React, {useEffect, useState} from 'react';
 import Link from '@docusaurus/Link';
 import {useDocsVersion} from '@docusaurus/plugin-content-docs/client';
 import type {PropSidebarItem, PropSidebarItemCategory} from '@docusaurus/plugin-content-docs';
+import {mergeRecent, validRecent, type RecentModule} from '../client/progressMerge';
+import {recentReadings, rememberModule} from '../client/progressStore';
 
 const STORAGE_KEY = 'recent-modules';
 const UPDATE_EVENT = 'recent-modules-updated';
 const MAX_RECENT_MODULES = 10;
-
-type RecentModule = {
-  key: string;
-  course: string;
-  module: string;
-  page: string;
-  href: string;
-  accessedAt: number;
-};
 
 const normalize = (path: string): string => path.replace(/\/+$/, '') || '/';
 
@@ -59,20 +52,7 @@ function currentPageLabel(items: PropSidebarItem[], target: string): string | nu
 function readRecentModules(items?: PropSidebarItem[]): RecentModule[] {
   try {
     const parsed: unknown = JSON.parse(localStorage.getItem(STORAGE_KEY) ?? '[]');
-    if (!Array.isArray(parsed)) return [];
-    const validModules = parsed
-      .filter(
-        (item): item is RecentModule =>
-          typeof item === 'object' &&
-          item !== null &&
-          typeof item.key === 'string' &&
-          typeof item.course === 'string' &&
-          typeof item.module === 'string' &&
-          typeof item.page === 'string' &&
-          typeof item.href === 'string' &&
-          typeof item.accessedAt === 'number',
-      )
-      .sort((a, b) => b.accessedAt - a.accessedAt);
+    const validModules = mergeRecent([...recentReadings(), ...(Array.isArray(parsed) ? parsed.filter(validRecent) : [])]);
 
     const newestByGroup = new Map<string, RecentModule>();
     for (const item of validModules) {
@@ -115,6 +95,7 @@ export function recordRecentModule(items: PropSidebarItem[], pathname: string): 
     href: target,
     accessedAt: Date.now(),
   };
+  rememberModule(recent);
 
   try {
     const modules = [recent, ...readRecentModules(items).filter((item) => item.key !== recent.key)].slice(

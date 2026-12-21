@@ -1,4 +1,5 @@
 import React, {useEffect, useId, useRef, useState, useSyncExternalStore} from 'react';
+import {createPortal} from 'react-dom';
 import {useColorMode} from '@docusaurus/theme-common';
 import {TOGGLE_THEME_EVENT, TOGGLE_TOC_EVENT} from '@site/src/client/events';
 import {
@@ -14,11 +15,12 @@ import {
   subscribeOfflineReading,
   type OfflineReadingState,
 } from '@site/src/pwa/offlineReading';
-import {getSyncStatus, subscribeSyncStatus, type SyncStatus} from '@site/src/client/progressSync';
+import {getSyncStatus, SERVER_SYNC_STATUS, subscribeSyncStatus, syncLabel, type SyncStatus} from '@site/src/client/progressSync';
+import {choosePosition, getReaderStatus, SERVER_READER_STATUS, subscribeReader} from '@site/src/client/readingSession';
+import {displayPercent, LEGACY_ID, type Bookmark} from '@site/src/client/progressMerge';
 import SyncDialog from './SyncDialog';
 
 const SERVER_OFFLINE_STATE: OfflineReadingState = {supported: false, forced: false, preferred: false};
-const SERVER_SYNC_STATUS: SyncStatus = {connected: false, login: null, gistId: null, busy: false, lastSyncedAt: null, error: null};
 const SERVER_SCROLL_HISTORY: ScrollHistoryState = {back: 0, forward: 0, backPct: null, forwardPct: null};
 const GITHUB_URL = 'https://github.com/nimatrueway/my-learning-journey';
 
@@ -34,11 +36,28 @@ function Check({on}: {on: boolean}) {
 }
 
 function syncHint(sync: SyncStatus): string {
-  if (sync.busy) return 'Syncing…';
-  if (sync.error) return sync.error;
   if (!sync.connected) return 'Off · uses your own secret GitHub gist';
-  const when = sync.lastSyncedAt ? ` · last synced ${new Date(sync.lastSyncedAt).toLocaleTimeString()}` : '';
-  return `Connected as ${sync.login}${when}`;
+  const when = sync.checkedAt ? ` · checked ${new Date(sync.checkedAt).toLocaleTimeString()}` : '';
+  return `${syncLabel(sync)}${when}`;
+}
+
+function PositionNotice({bookmark, sync}: {bookmark: Bookmark; sync: SyncStatus}) {
+  const device = sync.devices.find(item => item.deviceId === bookmark.deviceId);
+  const name = bookmark.deviceId === LEGACY_ID ? 'Previous bookmark' : device?.name ?? 'Another tab';
+  const heading = typeof bookmark.position === 'object' && bookmark.position.heading
+    ? document.getElementById(bookmark.position.heading)?.textContent?.replace(/[\u200b#]/g, '').trim() : null;
+  return createPortal(
+    <aside className="readingPositionNotice" aria-label="Reading position changed">
+      <p role="status">
+        <strong>Another reading position is available</strong>
+        <span>{name} · {heading ? `${heading} · ` : ''}{displayPercent(bookmark.percent)}%</span>
+      </p>
+      <div className="syncDialogActions">
+        <button type="button" className="button button--secondary" onClick={() => void choosePosition()}>Stay here</button>
+        <button type="button" className="button button--primary" onClick={() => void choosePosition(bookmark)}>Continue there</button>
+      </div>
+    </aside>, document.body,
+  );
 }
 
 export default function SettingsMenu({mobile}: Props): React.ReactElement | null {
@@ -54,6 +73,7 @@ export default function SettingsMenu({mobile}: Props): React.ReactElement | null
   const offlineOn = offline.forced || offline.preferred;
   const scrollHistory = useSyncExternalStore(subscribeScrollHistory, getScrollHistoryState, () => SERVER_SCROLL_HISTORY);
   const sync = useSyncExternalStore(subscribeSyncStatus, getSyncStatus, () => SERVER_SYNC_STATUS);
+  const reader = useSyncExternalStore(subscribeReader, getReaderStatus, () => SERVER_READER_STATUS);
 
   useEffect(() => {
     setModes(readModes());
@@ -158,6 +178,28 @@ export default function SettingsMenu({mobile}: Props): React.ReactElement | null
               <Check on={dark} /><span>Dark theme</span><kbd>d</kbd>
             </button>
           </li>
+          {reader.path && !reader.completed && (
+            <li>
+              <button type="button" onClick={() => {
+                setOpen(false);
+                void choosePosition(undefined, 'complete');
+              }}>
+                <Check on={false} /><span>Mark page complete</span>
+              </button>
+            </li>
+          )}
+          {reader.path && reader.choices.length > 0 && (
+            <li>
+              <button type="button" onClick={() => {
+                if (window.confirm('Clear this page’s bookmark and progress on all synced devices?')) {
+                  setOpen(false);
+                  void choosePosition(undefined, 'reset');
+                }
+              }}>
+                <Check on={reader.completed} /><span>Reset page progress</span>
+              </button>
+            </li>
+          )}
           <li>
             <button type="button" data-reading-action="shortcuts" onClick={() => setOpen(false)}>
               <Check on={false} /><span>Keyboard shortcuts</span><kbd>?</kbd>
@@ -198,6 +240,7 @@ export default function SettingsMenu({mobile}: Props): React.ReactElement | null
         </ul>
       </div>
       {syncDialogOpen && <SyncDialog sync={sync} onClose={() => setSyncDialogOpen(false)} />}
+      {reader.offer && !syncDialogOpen && <PositionNotice bookmark={reader.offer} sync={sync} />}
     </li>
   );
 }

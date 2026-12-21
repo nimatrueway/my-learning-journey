@@ -1,53 +1,12 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 import {TOGGLE_THEME_EVENT, TOGGLE_TOC_EVENT} from './events';
-import {SYNC_APPLIED_EVENT} from './progressSync';
-import {anchorOffset, captureAnchor, parseAnchor, type ReadingAnchor} from './readingAnchor';
-import {resetScrollHistory, scrollBack, scrollForward} from './scrollHistory';
+import {catchUp} from './progressSync';
+import {pageProgress} from './progressStore';
+import {openReadingPage, startReadingSession} from './readingSession';
+import {scrollBack, scrollForward} from './scrollHistory';
 
 const ZEN_STORAGE_KEY = 'zen-mode';
 const STATUS_STORAGE_KEY = 'reading-status';
-const SCROLL_STORAGE_PREFIX = 'reading-scroll:';
-const COMPLETION_STORAGE_PREFIX = 'reading-complete:';
-const PROGRESS_STORAGE_PREFIX = 'reading-progress:';
-const COMPLETION_THRESHOLD = 24;
-const LAYOUT_SETTLE_MS = 5000;
-const USER_SCROLL_EVENTS = ['wheel', 'touchstart', 'pointerdown', 'keydown'] as const;
-
-let activeScrollKey: string | null = null;
-let pendingScrollSave: number | null = null;
-let lastScrollHistoryPath: string | null = null;
-let stopSettling: (() => void) | null = null;
-// Where the reader is in the text, so a reflow can bring them back to it.
-let viewAnchor: ReadingAnchor | null = null;
-let contentWidth = 0;
-let reflowObserver: ResizeObserver | null = null;
-
-const getScrollKey = (): string | null => {
-  if (!window.location.pathname.includes('/courses/')) return null;
-  return `${SCROLL_STORAGE_PREFIX}${window.location.pathname}${window.location.search}`;
-};
-
-const normalizePath = (path: string): string => path.replace(/\/+$/, '');
-
-const getCompletionKey = (path = window.location.pathname): string | null => {
-  if (!path.includes('/courses/')) return null;
-  return `${COMPLETION_STORAGE_PREFIX}${normalizePath(path)}`;
-};
-
-const getProgressKey = (path = window.location.pathname): string | null => {
-  if (!path.includes('/courses/')) return null;
-  return `${PROGRESS_STORAGE_PREFIX}${normalizePath(path)}`;
-};
-
-const readPageProgress = (path: string): number => {
-  try {
-    const stored = localStorage.getItem(getProgressKey(path) ?? '');
-    if (stored !== null) return Math.max(0, Math.min(100, Number(stored) || 0));
-    return localStorage.getItem(getCompletionKey(path) ?? '') === '1' ? 100 : 0;
-  } catch {
-    return 0;
-  }
-};
 
 const decorateCompletedLinks = () => {
   document.querySelectorAll('.theme-doc-sidebar-menu .menu__link--completed').forEach((link) => {
@@ -59,7 +18,7 @@ const decorateCompletedLinks = () => {
   document
     .querySelectorAll<HTMLAnchorElement>('.theme-doc-sidebar-menu a.menu__link[href]:not(.menu__link--sublist)')
     .forEach((link) => {
-      const progress = readPageProgress(new URL(link.href, window.location.origin).pathname);
+      const progress = pageProgress(new URL(link.href, window.location.origin).pathname);
       link.classList.toggle('menu__link--completed', progress === 100);
       if (progress <= 0 || progress >= 100) return;
 
@@ -81,155 +40,6 @@ const decorateCompletedLinks = () => {
       indicator.appendChild(track);
       link.appendChild(indicator);
     });
-};
-
-const updateCurrentPageProgress = () => {
-  const completionKey = getCompletionKey();
-  const progressKey = getProgressKey();
-  if (!completionKey || !progressKey) return;
-
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const remaining = document.documentElement.scrollHeight - window.innerHeight - window.scrollY;
-  const progress =
-    remaining <= COMPLETION_THRESHOLD
-      ? 100
-      : Math.max(0, Math.min(99, Math.round((window.scrollY / Math.max(1, maxScroll)) * 100)));
-
-  try {
-    const previous = Number(localStorage.getItem(progressKey));
-    localStorage.setItem(progressKey, String(progress));
-    if (progress === 100) localStorage.setItem(completionKey, '1');
-    else localStorage.removeItem(completionKey);
-    decorateCompletedLinks();
-    if (previous !== progress) window.dispatchEvent(new Event('reading-progress-updated'));
-  } catch {
-    // storage unavailable; progress stays session-only
-  }
-};
-
-const refreshCompletionIndicators = () => {
-  window.requestAnimationFrame(() => {
-    decorateCompletedLinks();
-    updateCurrentPageProgress();
-  });
-};
-
-const saveScrollPosition = (anchor: ReadingAnchor | null = captureAnchor()) => {
-  if (!activeScrollKey) return;
-  try {
-    // Pixels only when there's no text to anchor to, such as above the first paragraph.
-    localStorage.setItem(activeScrollKey, anchor ? JSON.stringify(anchor) : String(window.scrollY));
-  } catch {
-    // storage unavailable; the browser keeps its session-only behavior
-  }
-};
-
-/**
- * Text reflows when the content column changes width (window resize, phone rotation, zen mode,
- * hiding the sidebar), which moves every paragraph; scroll back to the text the reader was on.
- * Height-only changes, like a mobile address bar hiding, don't reflow and are left alone.
- * Returns true when the width changed, so the caller doesn't record the position from before the fix.
- */
-const keepPositionOnReflow = (): boolean => {
-  const width = document.querySelector('.theme-doc-markdown')?.clientWidth ?? 0;
-  if (width === contentWidth) return false;
-  contentWidth = width;
-  const target = viewAnchor ? anchorOffset(viewAnchor) : null;
-  if (target !== null && Math.abs(target - window.scrollY) >= 1) window.scrollTo(0, target);
-  return true;
-};
-
-const watchReflow = () => {
-  reflowObserver?.disconnect();
-  const content = document.querySelector('.theme-doc-markdown');
-  viewAnchor = captureAnchor();
-  contentWidth = content?.clientWidth ?? 0;
-  if (!content) return;
-  reflowObserver = new ResizeObserver(() => keepPositionOnReflow());
-  reflowObserver.observe(content);
-};
-
-const scheduleScrollSave = () => {
-  if (pendingScrollSave !== null) return;
-  pendingScrollSave = window.requestAnimationFrame(() => {
-    pendingScrollSave = null;
-    // A scroll caused by a reflow lands on the wrong text; put the reader back before recording anything.
-    if (keepPositionOnReflow()) return;
-    viewAnchor = captureAnchor();
-    saveScrollPosition(viewAnchor);
-    updateCurrentPageProgress();
-  });
-};
-
-const readStoredScroll = (key: string): string | null => {
-  try {
-    return localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-};
-
-const storedScrollOffset = (stored: string): number | null => {
-  const anchor = parseAnchor(stored);
-  if (anchor) return anchorOffset(anchor);
-  const pixels = Number(stored);
-  return Number.isFinite(pixels) && pixels >= 0 ? pixels : null;
-};
-
-/**
- * Applies a restore, then applies it again whenever the content changes height while
- * images, fonts and math load, until the reader scrolls or the time limit passes.
- * A freshly rendered page needs two frames before it can be measured. A position synced from another
- * device is applied at once instead, so a scroll the reader has already started can't cancel it.
- */
-const settleRestore = (apply: () => void, immediately: boolean) => {
-  let observer: ResizeObserver | null = null;
-  let frame = 0;
-  const start = () => {
-    apply();
-    observer = new ResizeObserver(apply);
-    observer.observe(document.querySelector('.theme-doc-markdown') ?? document.body);
-  };
-  const stop = () => {
-    window.cancelAnimationFrame(frame);
-    window.clearTimeout(timer);
-    observer?.disconnect();
-    USER_SCROLL_EVENTS.forEach((type) => window.removeEventListener(type, stop, true));
-    if (stopSettling === stop) stopSettling = null;
-  };
-  const timer = window.setTimeout(stop, LAYOUT_SETTLE_MS);
-  USER_SCROLL_EVENTS.forEach((type) => window.addEventListener(type, stop, {capture: true, passive: true}));
-  stopSettling = stop;
-  if (immediately) start();
-  else frame = window.requestAnimationFrame(() => {
-    frame = window.requestAnimationFrame(start);
-  });
-};
-
-const restoreScrollPosition = (fromSync = false) => {
-  stopSettling?.();
-  // Scroll-jump history is per page; same-page hash jumps should be recorded, not reset.
-  const path = window.location.pathname + window.location.search;
-  if (path !== lastScrollHistoryPath) {
-    lastScrollHistoryPath = path;
-    resetScrollHistory();
-  }
-  watchReflow();
-  activeScrollKey = getScrollKey();
-  if (!activeScrollKey || window.location.hash) return;
-
-  const restoringKey = activeScrollKey;
-  const stored = readStoredScroll(restoringKey);
-  if (stored === null) return;
-
-  settleRestore(() => {
-    if (activeScrollKey !== restoringKey) return;
-    const target = storedScrollOffset(stored);
-    if (target === null || Math.abs(target - window.scrollY) < 1) return;
-    window.scrollTo(0, target);
-    // Re-anchor so the restore itself is not recorded as a scroll jump.
-    resetScrollHistory();
-  }, fromSync);
 };
 
 const readStored = (key: string): boolean => {
@@ -319,34 +129,12 @@ const init = () => {
   if (readStoredZen()) document.documentElement.classList.add('zen-mode');
   if (readStored(STATUS_STORAGE_KEY)) document.documentElement.classList.add('show-reading-status');
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
-  restoreScrollPosition();
-  refreshCompletionIndicators();
+  startReadingSession(catchUp);
+  window.requestAnimationFrame(decorateCompletedLinks);
   ensureZenExit();
   syncModeButtons();
 
-  window.addEventListener('scroll', scheduleScrollSave, {passive: true});
-  window.addEventListener('pagehide', () => saveScrollPosition());
-  window.addEventListener(SYNC_APPLIED_EVENT, (event) => {
-    const {keys} = (event as CustomEvent<{keys: string[]}>).detail;
-    if (activeScrollKey && keys.includes(activeScrollKey)) {
-      // Another device moved on in this page; jump to its position.
-      lastScrollHistoryPath = null;
-      restoreScrollPosition(true);
-    }
-    refreshCompletionIndicators();
-  });
-
-  document.addEventListener(
-    'click',
-    (event) => {
-      const target = event.target as HTMLElement | null;
-      if (target?.closest('a[href]')) {
-        saveScrollPosition();
-        updateCurrentPageProgress();
-      }
-    },
-    {capture: true},
-  );
+  window.addEventListener('reading-progress-updated', decorateCompletedLinks);
 
   // Docusaurus rewrites the html className wholesale during hydration and
   // route changes, wiping the zen class; re-assert it whenever that happens.
@@ -421,12 +209,8 @@ if (ExecutionEnvironment.canUseDOM) {
 // Re-assert after each route render in case body-level nodes were replaced.
 export function onRouteDidUpdate(): void {
   if (!ExecutionEnvironment.canUseDOM) return;
-  if (pendingScrollSave !== null) {
-    window.cancelAnimationFrame(pendingScrollSave);
-    pendingScrollSave = null;
-  }
-  restoreScrollPosition();
-  refreshCompletionIndicators();
+  openReadingPage();
+  window.requestAnimationFrame(decorateCompletedLinks);
   if (readStoredZen()) document.documentElement.classList.add('zen-mode');
   if (readStored(STATUS_STORAGE_KEY)) document.documentElement.classList.add('show-reading-status');
   ensureZenExit();

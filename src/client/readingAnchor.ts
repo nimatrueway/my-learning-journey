@@ -12,6 +12,13 @@ export type ReadingAnchor = {
   fraction: number;
 };
 
+export type ReadingPoint = {
+  /** Zero for the top. Other numbers are pixel bookmarks imported from older browsers. */
+  position: ReadingAnchor | number;
+  /** Position in the document's text, independent of line wrapping. 100 means the end. */
+  percent: number;
+};
+
 type Block = {element: Element; heading: string | null; block: number};
 
 const contentBlocks = (): Block[] => {
@@ -29,9 +36,9 @@ const contentBlocks = (): Block[] => {
 };
 
 /** Where the top of the viewport is in the text, or null when no text has scrolled past it yet. */
-export const captureAnchor = (): ReadingAnchor | null => {
+export const captureAnchor = (blocks = contentBlocks()): ReadingAnchor | null => {
   let anchor: ReadingAnchor | null = null;
-  for (const {element, heading, block} of contentBlocks()) {
+  for (const {element, heading, block} of blocks) {
     const {top, height} = element.getBoundingClientRect();
     if (height === 0) continue;
     if (top > 0) break;
@@ -39,6 +46,23 @@ export const captureAnchor = (): ReadingAnchor | null => {
   }
   return anchor;
 };
+
+/** Weight long paragraphs more than headings. The same anchor has the same rank on every screen. */
+export function capturePoint(): ReadingPoint {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const blocks = contentBlocks();
+  const position = captureAnchor(blocks) ?? 0;
+  if (max > 0 && window.scrollY > 0 && max - window.scrollY <= 24) return {position, percent: 100};
+  if (!position) return {position: 0, percent: 0};
+  let before = 0;
+  let total = 0;
+  for (const {element, heading, block} of blocks) {
+    const length = Math.max(1, element.textContent?.length ?? 0);
+    if (heading === position.heading && block === position.block) before = total + position.fraction * length;
+    total += length;
+  }
+  return {position, percent: Math.min(99.999, (100 * before) / Math.max(1, total))};
+}
 
 /** The scroll offset that puts the anchor back at the top of the viewport in this device's layout. */
 export const anchorOffset = (anchor: ReadingAnchor): number | null => {
@@ -52,16 +76,17 @@ export const anchorOffset = (anchor: ReadingAnchor): number | null => {
   return Math.max(0, Math.round(top + window.scrollY + fraction * height));
 };
 
-export const parseAnchor = (raw: string): ReadingAnchor | null => {
-  try {
-    const value: unknown = JSON.parse(raw);
-    if (typeof value !== 'object' || value === null) return null;
-    const {heading, block, fraction} = value as Partial<ReadingAnchor>;
-    if ((heading === null || typeof heading === 'string') && typeof block === 'number' && typeof fraction === 'number') {
-      return {heading, block, fraction};
-    }
-  } catch {
-    // Not JSON: a pixel offset saved before anchors existed.
-  }
-  return null;
-};
+export function pointOffset({position, percent}: ReadingPoint): number {
+  const max = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+  if (percent === 100) return max;
+  const y = typeof position === 'number' ? position : anchorOffset(position);
+  return Math.min(max, y ?? Math.round((percent / 100) * max));
+}
+
+export function validPosition(value: unknown): value is ReadingAnchor | number {
+  if (typeof value === 'number') return Number.isFinite(value) && value >= 0;
+  if (typeof value !== 'object' || value === null) return false;
+  const {heading, block, fraction} = value as Partial<ReadingAnchor>;
+  return (heading === null || typeof heading === 'string') && typeof block === 'number' &&
+    Number.isSafeInteger(block) && block >= 0 && typeof fraction === 'number' && fraction >= 0 && fraction <= 1;
+}

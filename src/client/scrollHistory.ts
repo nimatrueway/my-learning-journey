@@ -1,4 +1,5 @@
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
+import {READER_JUMP_EVENT} from './events';
 import {anchorOffset, captureAnchor, type ReadingAnchor} from './readingAnchor';
 
 /** A move counts as a jump once it lands this far from the last reading pause. */
@@ -85,6 +86,7 @@ const jump = (step: number): void => {
   const target = offset(entries[index]);
   // Only suppress when the jump will actually fire scroll events to settle.
   suppressRecord = target !== window.scrollY;
+  window.dispatchEvent(new Event(READER_JUMP_EVENT));
   window.scrollTo(0, target);
   publish();
 };
