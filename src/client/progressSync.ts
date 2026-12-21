@@ -1,8 +1,8 @@
 /**
  * Syncs reading progress across devices through a private GitHub Gist.
  * Each synced localStorage key carries a timestamp; the newest value wins per key.
- * When pulling after a page load or on returning to the tab, the remote copy wins conflicts,
- * so stale progress on a device that was idle doesn't overwrite newer reading elsewhere.
+ * When pulling after a page load, on returning to the tab or on reading again after a minute away,
+ * the remote copy wins conflicts, so stale progress on a device that was idle doesn't overwrite newer reading elsewhere.
  */
 import ExecutionEnvironment from '@docusaurus/ExecutionEnvironment';
 
@@ -16,6 +16,8 @@ const SYNCED_PREFIXES = ['reading-progress:', 'reading-complete:', 'reading-scro
 const RECENT_MODULES_KEY = 'recent-modules';
 const MAX_RECENT_MODULES = 10;
 const IDLE_MS = 120_000;
+// After this long without reading here, another device may have moved on; catch up before going on.
+const AWAY_MS = 60_000;
 
 type Entry = {v: string | null; t: number};
 type Entries = Record<string, Entry>;
@@ -254,24 +256,27 @@ const runSync = async (mode: 'pull' | 'push'): Promise<void> => {
   if (!config) return;
   if (typeof navigator !== 'undefined' && navigator.onLine === false) return;
 
-  const now = Date.now();
   const state = readState();
-  const {entries: local} = stampLocalChanges(state.entries, now);
+  let local: Entries | null = null;
   setStatus({busy: true});
   try {
     const fetched = await fetchRemote(config, state.etag);
+    const now = Date.now();
+    // Look at local changes only once the request is back, so reading done while it was in flight
+    // counts as a change here instead of being reverted to the value from before the request.
+    local = stampLocalChanges(state.entries, now).entries;
     const remote = fetched?.entries ?? state.remote;
     let etag = fetched?.etag ?? state.etag;
     const merged = pruneTombstones(mergeEntries(local, state.remote, remote, mode === 'pull'), now);
-    const changedKeys = applyEntries(merged);
+    // Apply before uploading, so the reader jumps to another device's position without waiting on the upload.
+    notifyApplied(applyEntries(merged));
     if (!sameEntries(merged, remote)) {
       etag = await pushRemote(config, merged);
     }
     writeJson(STATE_KEY, {entries: merged, etag, remote: merged} satisfies LocalState);
-    notifyApplied(changedKeys);
     setStatus({busy: false, lastSyncedAt: Date.now(), error: null});
   } catch (error) {
-    writeJson(STATE_KEY, {...state, entries: local} satisfies LocalState);
+    writeJson(STATE_KEY, {...state, entries: local ?? stampLocalChanges(state.entries, Date.now()).entries} satisfies LocalState);
     setStatus({busy: false, error: error instanceof Error ? error.message : 'Sync failed.'});
   }
 };
@@ -307,7 +312,16 @@ const checkIdle = () => {
   else idleTimer = window.setTimeout(checkIdle, IDLE_MS - idleFor);
 };
 
+/** Pulls what other devices did while this one was away, before reading here goes on. */
+const catchUp = () => {
+  lastActivityAt = Date.now();
+  void syncNow('pull');
+};
+
 const markActivity = () => {
+  // A window can stay focused while the reader is away, and macOS scrolls background windows
+  // without focusing them, so returning to read counts as coming back even without a focus event.
+  if (Date.now() - lastActivityAt >= AWAY_MS) catchUp();
   lastActivityAt = Date.now();
   if (idleTimer === null && readConfig()) idleTimer = window.setTimeout(checkIdle, IDLE_MS);
 };
@@ -369,13 +383,14 @@ const init = () => {
     window.addEventListener(type, markActivity, {passive: true, capture: true});
   }
   window.addEventListener('blur', pushIfChanged);
-  window.addEventListener('focus', () => void syncNow('pull'));
+  window.addEventListener('focus', catchUp);
   document.addEventListener('visibilitychange', () => {
-    if (document.visibilityState === 'visible') void syncNow('pull');
+    if (document.visibilityState === 'visible') catchUp();
     else pushIfChanged();
   });
   window.addEventListener('online', () => void syncNow('pull'));
 
+  lastActivityAt = Date.now();
   if (config) void syncNow('pull');
 };
 

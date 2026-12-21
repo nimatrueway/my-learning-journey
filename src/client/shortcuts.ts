@@ -179,16 +179,17 @@ const storedScrollOffset = (stored: string): number | null => {
 /**
  * Applies a restore, then applies it again whenever the content changes height while
  * images, fonts and math load, until the reader scrolls or the time limit passes.
+ * A freshly rendered page needs two frames before it can be measured. A position synced from another
+ * device is applied at once instead, so a scroll the reader has already started can't cancel it.
  */
-const settleRestore = (apply: () => void) => {
+const settleRestore = (apply: () => void, immediately: boolean) => {
   let observer: ResizeObserver | null = null;
-  let frame = window.requestAnimationFrame(() => {
-    frame = window.requestAnimationFrame(() => {
-      apply();
-      observer = new ResizeObserver(apply);
-      observer.observe(document.querySelector('.theme-doc-markdown') ?? document.body);
-    });
-  });
+  let frame = 0;
+  const start = () => {
+    apply();
+    observer = new ResizeObserver(apply);
+    observer.observe(document.querySelector('.theme-doc-markdown') ?? document.body);
+  };
   const stop = () => {
     window.cancelAnimationFrame(frame);
     window.clearTimeout(timer);
@@ -199,9 +200,13 @@ const settleRestore = (apply: () => void) => {
   const timer = window.setTimeout(stop, LAYOUT_SETTLE_MS);
   USER_SCROLL_EVENTS.forEach((type) => window.addEventListener(type, stop, {capture: true, passive: true}));
   stopSettling = stop;
+  if (immediately) start();
+  else frame = window.requestAnimationFrame(() => {
+    frame = window.requestAnimationFrame(start);
+  });
 };
 
-const restoreScrollPosition = () => {
+const restoreScrollPosition = (fromSync = false) => {
   stopSettling?.();
   // Scroll-jump history is per page; same-page hash jumps should be recorded, not reset.
   const path = window.location.pathname + window.location.search;
@@ -224,7 +229,7 @@ const restoreScrollPosition = () => {
     window.scrollTo(0, target);
     // Re-anchor so the restore itself is not recorded as a scroll jump.
     resetScrollHistory();
-  });
+  }, fromSync);
 };
 
 const readStored = (key: string): boolean => {
@@ -324,9 +329,9 @@ const init = () => {
   window.addEventListener(SYNC_APPLIED_EVENT, (event) => {
     const {keys} = (event as CustomEvent<{keys: string[]}>).detail;
     if (activeScrollKey && keys.includes(activeScrollKey)) {
-      // Another device read further on this page; jump to its position.
+      // Another device moved on in this page; jump to its position.
       lastScrollHistoryPath = null;
-      restoreScrollPosition();
+      restoreScrollPosition(true);
     }
     refreshCompletionIndicators();
   });
