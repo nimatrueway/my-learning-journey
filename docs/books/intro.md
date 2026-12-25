@@ -2,20 +2,20 @@
 sidebar_position: 1
 slug: /courses/books/
 title: Books
-description: Twenty-five detailed book summaries and thirteen country and regional proverb collections across nineteen subjects, including classic epics, strategy, economics, startups, product-led growth, Nvidia, Anthropic, the race to AGI, artificial intelligence, the Singularity, Jeff Bezos, the lives of Steve Jobs, Elon Musk, Benjamin Franklin, and Albert Einstein, design, writing, careers, intimacy, and culture.
+description: Twenty-seven detailed book summaries and thirteen country and regional proverb collections across twenty-one subjects, including classic epics, strategy, economics, startups, product-led growth, computer engineering, animation and entertainment, Nvidia, Anthropic, the race to AGI, artificial intelligence, the Singularity, Jeff Bezos, the lives of Steve Jobs, Elon Musk, Benjamin Franklin, Albert Einstein, and Walt Disney, design, writing, careers, intimacy, and culture.
 ---
 
 # 📚 Books
 
-Twenty-five detailed book summaries and thirteen country
+Twenty-seven detailed book summaries and thirteen country
 and regional proverb collections about classic epics, military strategy, economics, company building, product-led growth,
-technology, artificial intelligence, science, the American founding, design, writing, careers, intimacy, culture, and the people who shaped
+computer engineering, animation and entertainment, technology, artificial intelligence, science, the American founding, design, writing, careers, intimacy, culture, and the people who shaped
 consequential organizations. Read straight through for a broad study of
 strategy and leadership, or choose a subject below. Each summary preserves the
 book's reasoning, examples, tensions, and caveats rather than reducing it to a
 list of slogans.
 
-**~37 hr 45 min total** · twenty-five book summaries and thirteen proverb collections across nineteen subjects
+**~40 hr 39 min total** · twenty-seven book summaries and thirteen proverb collections across twenty-one subjects
 
 ## IKEA · ~1 hr 7 min
 
@@ -267,6 +267,33 @@ his long search for a unified field theory, his difficult marriages and sons,
 and his politics of pacifism, Zionism, world government, and opposition to
 McCarthyism. Isaacson wrote in 2007 with the full Einstein papers, and his
 statements about current science belong to that vantage point, not the present.
+
+## Tracy Kidder · ~1 hr 17 min
+
+1. [The Soul of a New Machine](/courses/books/tracy-kidder/the-soul-of-a-new-machine) — ~1 hr 17 min
+
+Tracy Kidder follows Data General's Eclipse Group as roughly thirty engineers
+under Tom West race to design, wire, microcode, and debug the 32-bit Eagle
+minicomputer (launched as the Eclipse MV/8000) to answer DEC's VAX 11/780. The
+summary covers the prologue, all sixteen chapters, the epilogue, and the
+acknowledgments, preserving the technical explanations of architecture,
+simulators, caches, and nanosecond debugging alongside West's "signing up" and
+"pinball" management style and the team's burnout and breakup. Market figures
+belong to the book's reporting through 1980 and 1981, not the present.
+
+## Walt Disney · ~1 hr 37 min
+
+1. [Walt Disney: An American Original](/courses/books/walt-disney/walt-disney) — ~1 hr 37 min
+
+Bob Thomas follows Walt Disney from his Missouri childhood and Kansas City
+bankruptcy through the Alice Comedies, Oswald, Mickey Mouse, *Snow White*, the
+1941 strike, wartime production, *Cinderella*, Disneyland, *Mary Poppins*,
+CalArts, and EPCOT, ending with Roy O. Disney's completion of Walt Disney World
+in 1971. The summary covers the 1994 Hyperion preface, foreground, all
+twenty-eight chapters, and the note on sources, preserving Disney's creative
+methods, financial brinkmanship, studio conflicts, and enduring partnership with
+Roy. Financial figures and remarks about company projects belong to the 1976
+edition and 1994 preface, not the present.
 
 ## Reading method
 
