@@ -113,8 +113,13 @@ navigate or evaluate its information.
   teaching lesson.
 - Add a course intro that names the books and authors, groups related works,
   provides word-count-derived reading times, and explains that summaries do not
-  replace the original books. Attribute claims and judgments to the named
-  authors unless the summary explicitly marks an editorial qualification.
+  replace the original books. In the summaries themselves, tell the story or
+  argument directly in plain, simple sentences—do not repeatedly narrate
+  through the author ("Isaacson writes...", "Thomas notes..."). Clarify minor
+  or returning characters with brief role reminders, and explain specialized
+  terms briefly in parentheses like helpful movie subtitles. Only invoke the
+  author in body prose when they are part of a scene, when flagging a specific
+  disputed interpretation or caveat, or in an explicit note on sources.
 - Organize related books in module directories. Give every summary explicit
   `sidebar_position`, `slug`, `title`, and `description` frontmatter. Use a
   course-level doc link for the intro and generated-index links for modules so

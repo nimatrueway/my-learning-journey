@@ -2,20 +2,20 @@
 sidebar_position: 1
 slug: /courses/books/
 title: Books
-description: Twenty-seven detailed book summaries and thirteen country and regional proverb collections across twenty-one subjects, including classic epics, strategy, economics, startups, product-led growth, computer engineering, animation and entertainment, Nvidia, Anthropic, the race to AGI, artificial intelligence, the Singularity, Jeff Bezos, the lives of Steve Jobs, Elon Musk, Benjamin Franklin, Albert Einstein, and Walt Disney, design, writing, careers, intimacy, and culture.
+description: Twenty-eight detailed book summaries and thirteen country and regional proverb collections across twenty-two subjects, including classic epics, strategy, economics, personal finance, startups, product-led growth, computer engineering, animation and entertainment, Nvidia, Anthropic, the race to AGI, artificial intelligence, the Singularity, Jeff Bezos, the lives of Steve Jobs, Elon Musk, Benjamin Franklin, Albert Einstein, and Walt Disney, design, writing, careers, intimacy, and culture.
 ---
 
 # 📚 Books
 
-Twenty-seven detailed book summaries and thirteen country
-and regional proverb collections about classic epics, military strategy, economics, company building, product-led growth,
+Twenty-eight detailed book summaries and thirteen country
+and regional proverb collections about classic epics, military strategy, economics, personal finance, company building, product-led growth,
 computer engineering, animation and entertainment, technology, artificial intelligence, science, the American founding, design, writing, careers, intimacy, culture, and the people who shaped
 consequential organizations. Read straight through for a broad study of
 strategy and leadership, or choose a subject below. Each summary preserves the
 book's reasoning, examples, tensions, and caveats rather than reducing it to a
 list of slogans.
 
-**~40 hr 39 min total** · twenty-seven book summaries and thirteen proverb collections across twenty-one subjects
+**~44 hr 10 min total** · twenty-eight book summaries and thirteen proverb collections across twenty-two subjects
 
 ## IKEA · ~1 hr 7 min
 
@@ -35,10 +35,10 @@ founder's operating philosophy in his own prescriptive terms.
 These summaries move from scaling companies to adapting individual careers and
 then to rebuilding trust between employers and employees.
 
-## Steve Jobs · ~2 hr 35 min
+## Steve Jobs · ~3 hr 1 min
 
 1. [Return to the Little Kingdom](/courses/books/steve-jobs/return-to-the-little-kingdom) — ~40 min
-2. [Steve Jobs](/courses/books/steve-jobs/steve-jobs) — ~1 hr 55 min
+2. [Steve Jobs](/courses/books/steve-jobs/steve-jobs) — ~2 hr 21 min
 
 Michael Moritz follows Apple from the histories of Jobs and Wozniak through the
 garage years, rapid growth, professionalization, conflict, decline, and Jobs's
@@ -53,10 +53,10 @@ stories, and Isaacson's verdict on a brilliant and often cruel leader. Moritz
 gives a close-up of Apple's early years; Isaacson tells the whole life. Figures
 belong to the book's reporting through 2011, not the present.
 
-## Elon Musk · ~2 hr 26 min
+## Elon Musk · ~2 hr 35 min
 
 1. [Elon Musk (Ashlee Vance)](/courses/books/elon-musk/elon-musk) — ~43 min
-2. [Elon Musk (Walter Isaacson)](/courses/books/elon-musk/elon-musk-isaacson) — ~1 hr 43 min
+2. [Elon Musk (Walter Isaacson)](/courses/books/elon-musk/elon-musk-isaacson) — ~1 hr 52 min
 
 Ashlee Vance traces Musk's childhood and early companies through the formative
 years of SpaceX, Tesla, and SolarCity, including the human costs and contested
@@ -163,9 +163,9 @@ deception to terrain, the nine situations, fire, and spies. It keeps Sun Tzu's
 own teaching separate from the examples added by Lionel Giles and the Chinese
 commentators, and marks modern business readings as later uses.
 
-## Nvidia · ~1 hr 29 min
+## Nvidia · ~1 hr 38 min
 
-1. [The Nvidia Way: Jensen Huang and the Making of a Tech Giant](/courses/books/nvidia/the-nvidia-way) — ~1 hr 29 min
+1. [The Nvidia Way: Jensen Huang and the Making of a Tech Giant](/courses/books/nvidia/the-nvidia-way) — ~1 hr 38 min
 
 Tae Kim traces Nvidia from its three founders and repeated near-failures to
 graphics leadership, CUDA, and the AI boom. The summary follows the introduction,
@@ -174,9 +174,9 @@ research and customer stories, demanding work culture, and unresolved dependence
 on Jensen Huang. Market figures and forecasts belong to the book's reporting
 through 2024, not the present.
 
-## Debra Soh · ~1 hr 1 min
+## Debra Soh · ~1 hr 11 min
 
-1. [Sextinction: The Decline of Sex and the Future of Intimacy](/courses/books/debra-soh/sextinction) — ~1 hr 1 min
+1. [Sextinction: The Decline of Sex and the Future of Intimacy](/courses/books/debra-soh/sextinction) — ~1 hr 11 min
 
 Debra Soh examines the global decline in sexual activity across Millennials,
 Generation Z, and broader society through evolutionary psychology, clinical
@@ -186,9 +186,9 @@ the conclusion, preserving her arguments, empirical caveats, and critiques of
 dating apps, pornography, AI companions, digital sex work, cosmetic culture,
 sex robots, reproductive technology, and environmental fertility pressures.
 
-## Anthropic · ~59 min
+## Anthropic · ~1 hr 7 min
 
-1. [The Scaling Curve: Dario Amodei, Anthropic, and the Race to Build and Survive Superintelligence](/courses/books/anthropic/the-scaling-curve) — ~59 min
+1. [The Scaling Curve: Dario Amodei, Anthropic, and the Race to Build and Survive Superintelligence](/courses/books/anthropic/the-scaling-curve) — ~1 hr 7 min
 
 Claude St. John follows Dario Amodei from physics and neuroscience to the
 discovery of AI scaling laws, GPT-2 and GPT-3, and the founding of Anthropic.
@@ -198,9 +198,9 @@ Scaling Policy, Amodei's two essays on AI's promise and risks, and debates over
 chips, labor, and model consciousness. Revenue figures, valuations, and
 forecasts belong to the book's reporting through early 2026, not the present.
 
-## Kevin Roose · ~1 hr 24 min
+## Kevin Roose · ~1 hr 28 min
 
-1. [The AGI Chronicles: The Inside Story of the Race to Create an Artificial Superintelligence](/courses/books/kevin-roose/the-agi-chronicles) — ~1 hr 24 min
+1. [The AGI Chronicles: The Inside Story of the Race to Create an Artificial Superintelligence](/courses/books/kevin-roose/the-agi-chronicles) — ~1 hr 28 min
 
 Kevin Roose reconstructs the race among OpenAI, Anthropic, and Google DeepMind
 from the 2017 transformer through ChatGPT, Altman's firing and return, reasoning
@@ -211,9 +211,9 @@ in the Bing "Sydney" episode. Read it after *The Scaling Curve* for an outside
 reporter's view of the same rivalries. Figures and forecasts belong to the
 book's reporting through mid-2026, not the present.
 
-## Ray Kurzweil · ~1 hr 45 min
+## Ray Kurzweil · ~2 hr 11 min
 
-1. [The Singularity Is Near: When Humans Transcend Biology](/courses/books/ray-kurzweil/the-singularity-is-near) — ~1 hr 45 min
+1. [The Singularity Is Near: When Humans Transcend Biology](/courses/books/ray-kurzweil/the-singularity-is-near) — ~2 hr 11 min
 
 Ray Kurzweil argues that the accelerating growth of information technology will
 let humans merge with nonbiological intelligence, a transformation he calls the
@@ -225,9 +225,9 @@ imagined dialogues, and his replies to fourteen criticisms. Its dates are
 forecasts made in 2004 and 2005, more than a decade before the AI race traced in
 *The Scaling Curve* and *The AGI Chronicles*.
 
-## Jeff Bezos · ~59 min
+## Jeff Bezos · ~1 hr 20 min
 
-1. [Invent and Wander: The Collected Writings of Jeff Bezos](/courses/books/jeff-bezos/invent-and-wander) — ~59 min
+1. [Invent and Wander: The Collected Writings of Jeff Bezos](/courses/books/jeff-bezos/invent-and-wander) — ~1 hr 20 min
 
 Jeff Bezos explains in his own words how Amazon thinks and how he decides, from
 his 1997 shareholder letter to his 2020 statement to Congress. The summary
@@ -239,9 +239,9 @@ and wandering. Isaacson, whose biographies of Jobs, Franklin, and Einstein are
 also summarized here, places Bezos in their company. Figures belong to the year
 of each letter or talk, through July 2020, not the present.
 
-## Benjamin Franklin · ~1 hr 40 min
+## Benjamin Franklin · ~2 hr 0 min
 
-1. [Benjamin Franklin: An American Life](/courses/books/benjamin-franklin/benjamin-franklin) — ~1 hr 40 min
+1. [Benjamin Franklin: An American Life](/courses/books/benjamin-franklin/benjamin-franklin) — ~2 hr 0 min
 
 Walter Isaacson follows Benjamin Franklin from runaway Boston apprentice to
 Philadelphia printer, civic founder, electrical experimenter, colonial agent in
@@ -254,9 +254,9 @@ family, and Isaacson's tests of the *Autobiography* against other evidence.
 Currency conversions use 2002 values, and the account of Franklin's legacy runs
 to the book's publication in 2003.
 
-## Albert Einstein · ~1 hr 47 min
+## Albert Einstein · ~1 hr 50 min
 
-1. [Einstein: His Life and Universe](/courses/books/albert-einstein/einstein) — ~1 hr 47 min
+1. [Einstein: His Life and Universe](/courses/books/albert-einstein/einstein) — ~1 hr 50 min
 
 Walter Isaacson follows Albert Einstein from a slow-talking boy in Munich
 through the Bern patent office, the miracle year of 1905, general relativity,
@@ -268,9 +268,9 @@ and his politics of pacifism, Zionism, world government, and opposition to
 McCarthyism. Isaacson wrote in 2007 with the full Einstein papers, and his
 statements about current science belong to that vantage point, not the present.
 
-## Tracy Kidder · ~1 hr 17 min
+## Tracy Kidder · ~1 hr 21 min
 
-1. [The Soul of a New Machine](/courses/books/tracy-kidder/the-soul-of-a-new-machine) — ~1 hr 17 min
+1. [The Soul of a New Machine](/courses/books/tracy-kidder/the-soul-of-a-new-machine) — ~1 hr 21 min
 
 Tracy Kidder follows Data General's Eclipse Group as roughly thirty engineers
 under Tom West race to design, wire, microcode, and debug the 32-bit Eagle
@@ -281,9 +281,9 @@ simulators, caches, and nanosecond debugging alongside West's "signing up" and
 "pinball" management style and the team's burnout and breakup. Market figures
 belong to the book's reporting through 1980 and 1981, not the present.
 
-## Walt Disney · ~1 hr 37 min
+## Walt Disney · ~1 hr 42 min
 
-1. [Walt Disney: An American Original](/courses/books/walt-disney/walt-disney) — ~1 hr 37 min
+1. [Walt Disney: An American Original](/courses/books/walt-disney/walt-disney) — ~1 hr 42 min
 
 Bob Thomas follows Walt Disney from his Missouri childhood and Kansas City
 bankruptcy through the Alice Comedies, Oswald, Mickey Mouse, *Snow White*, the
@@ -294,6 +294,19 @@ twenty-eight chapters, and the note on sources, preserving Disney's creative
 methods, financial brinkmanship, studio conflicts, and enduring partnership with
 Roy. Financial figures and remarks about company projects belong to the 1976
 edition and 1994 preface, not the present.
+
+## Morgan Housel · ~1 hr 6 min
+
+1. [The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness](/courses/books/morgan-housel/the-psychology-of-money) — ~1 hr 6 min
+
+Morgan Housel argues that doing well with money depends far more on behavior
+than on raw intelligence or complex spreadsheets. The summary covers the
+introduction, all twenty chapters, and the postscript on postwar American
+consumer history, preserving the stories and data behind luck and risk,
+compounding, staying wealthy, tail events, freedom, saving without a specific
+goal, room for error, reasonable over rational choices, and Housel's own
+personal finance rules. Figures and market examples belong to the book's
+publication in 2020, not the present.
 
 ## Reading method
 

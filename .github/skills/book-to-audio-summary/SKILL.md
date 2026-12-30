@@ -115,14 +115,45 @@ not a directory of chapter pages.
 
 6. **Draft remaining chapter sections independently.** Write temporary files as
     `.cache/book-summaries/<book-slug>/chapters/NN-title.md`, each beginning with
-   one `##` heading. Use flowing prose suitable for TTS. Preserve the author's
+   one `##` heading. Use flowing prose suitable for TTS. Preserve the book's
    reasoning and the sequence that makes it intelligible. Include the important
    origin story, turning points, setbacks, decisions, and concrete examples in
    each chapter rather than collapsing them into a lesson list. Preserve
    tensions, caveats, uncertainty, and meaningful contradictions between the
-   subject's recollection and the surrounding evidence. Attribute claims and
-   judgments to the author. Use short verbatim quotations sparingly and only
-   when the wording is verified; otherwise paraphrase.
+   subject's recollection and the surrounding evidence. Use short verbatim
+   quotations sparingly and only when the wording is verified; otherwise
+   paraphrase. Follow the readability rules below in every draft:
+
+   - **Write simple, easy-to-read sentences.** Do not try to write clever,
+     literary, or heavily compressed sentences. Break semicolon chains, nested
+     clauses, and tangled summaries into short, direct, plain-English
+     sentences—one clear idea at a time—so the text reads smoothly on screen
+     and aloud through TTS.
+   - **Tell the story or argument directly—do not narrate through the author.**
+     Never turn a summary into a book report full of "Isaacson notes," "Kidder
+     describes," "Thomas writes," or "Isaacson treats that remark as the most
+     telling." The page header, intro note, and Books landing page already
+     establish whose book is being summarized. State the events, history, and
+     ideas directly. Mention the author in body prose only when genuinely
+     necessary—for example, when the author is a participant in a scene, when
+     flagging a specific disputed interpretation or editorial caveat, or in an
+     explicit note on sources. (For first-person argument books, state the
+     ideas directly rather than repeating "Author argues" every paragraph.)
+   - **Clarify minor and returning characters.** Do not expect readers to
+     remember every name across a long book. Whenever a person who appears only
+     a few times is introduced—or returns after a gap—briefly remind the reader
+     who they are in a few words (for example, "the American physicists Albert
+     Michelson and Edward Morley, whose 1887 light-speed experiment..." rather
+     than dropping "Michelson and Morley" bare).
+   - **Briefly explain specialized terms in parentheses.** Write for a general
+     reader, not a scientist, engineer, or specialist. Whenever a specialized
+     scientific, technical, financial, legal, or historical term appears (such
+     as general relativity, the ether, Maxwell's equations, microcode, or
+     RLHF), add a short plain-English explanation in parentheses right where it
+     appears—like helpful movie subtitles that give instant context without
+     breaking the flow (for example, "general relativity (Einstein's theory
+     that gravity is the bending of space and time)" or "the ether (an
+     invisible substance scientists once thought carried light waves)").
 
 7. **Audit completeness before assembly.** Compare every draft against its own
    evidence ledger and exact source item. Check that named cases are explained,
