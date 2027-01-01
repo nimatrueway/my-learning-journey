@@ -15,7 +15,7 @@ strategy and leadership, or choose a subject below. Each summary preserves the
 book's reasoning, examples, tensions, and caveats rather than reducing it to a
 list of slogans.
 
-**~44 hr 10 min total** · twenty-eight book summaries and thirteen proverb collections across twenty-two subjects
+**~43 hr 17 min total** · twenty-eight book summaries and thirteen proverb collections across twenty-two subjects
 
 ## IKEA · ~1 hr 7 min
 
@@ -295,18 +295,16 @@ methods, financial brinkmanship, studio conflicts, and enduring partnership with
 Roy. Financial figures and remarks about company projects belong to the 1976
 edition and 1994 preface, not the present.
 
-## Morgan Housel · ~1 hr 6 min
+## Morgan Housel · ~13 min
 
-1. [The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness](/courses/books/morgan-housel/the-psychology-of-money) — ~1 hr 6 min
+1. [The Psychology of Money: Timeless Lessons on Wealth, Greed, and Happiness](/courses/books/morgan-housel/the-psychology-of-money) — ~13 min
 
 Morgan Housel argues that doing well with money depends far more on behavior
-than on raw intelligence or complex spreadsheets. The summary covers the
-introduction, all twenty chapters, and the postscript on postwar American
-consumer history, preserving the stories and data behind luck and risk,
-compounding, staying wealthy, tail events, freedom, saving without a specific
-goal, room for error, reasonable over rational choices, and Housel's own
-personal finance rules. Figures and market examples belong to the book's
-publication in 2020, not the present.
+than on raw intelligence or complex spreadsheets. This condensed summary gives
+the core thesis and two or three concrete examples for the introduction, all
+twenty chapters, and the postscript on postwar American consumer history.
+Figures and market examples belong to the book's publication in 2020, not the
+present.
 
 ## Reading method
 
