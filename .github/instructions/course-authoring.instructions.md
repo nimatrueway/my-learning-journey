@@ -108,18 +108,24 @@ navigate or evaluate its information.
   only when its provenance and publication rights are clear. Otherwise, use it
   as research input under the source-derived rules above.
 - Book summaries are reference pages and may omit widgets, exercises, recaps,
-  and quizzes. Preserve the book's reasoning, examples, tensions, and caveats;
-  do not reduce a substantial summary to a list of slogans merely to resemble a
-  teaching lesson.
+  and quizzes. Match depth to the book's density: for dense biographies,
+  histories, technical works, and classics, preserve full reasoning, examples,
+  tensions, and caveats rather than reducing them to slogans; for mass-market,
+  low-density books written for an ordinary layman (viral pop-finance,
+  self-help, or airport bestsellers that stretch one idea per chapter across
+  padded anecdotes), distill each chapter to its core point plus two or three
+  concrete examples in straightforward language, stripping verbose filler and
+  basic definitions.
 - Add a course intro that names the books and authors, groups related works,
   provides word-count-derived reading times, and explains that summaries do not
   replace the original books. In the summaries themselves, tell the story or
   argument directly in plain, simple sentences—do not repeatedly narrate
   through the author ("Isaacson writes...", "Thomas notes..."). Clarify minor
-  or returning characters with brief role reminders, and explain specialized
-  terms briefly in parentheses like helpful movie subtitles. Only invoke the
-  author in body prose when they are part of a scene, when flagging a specific
-  disputed interpretation or caveat, or in an explicit note on sources.
+  or returning characters with brief role reminders, and explain genuinely
+  specialized terms briefly in parentheses only when needed (never define basic
+  everyday terms for a sharp reader). Only invoke the author in body prose when
+  they are part of a scene, when flagging a specific disputed interpretation or
+  caveat, or in an explicit note on sources.
 - Organize related books in module directories. Give every summary explicit
   `sidebar_position`, `slug`, `title`, and `description` frontmatter. Use a
   course-level doc link for the intro and generated-index links for modules so

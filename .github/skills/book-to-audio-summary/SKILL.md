@@ -1,6 +1,6 @@
 ---
 name: book-to-audio-summary
-description: 'Turn an epub, PDF, or text book into a detailed chapter-by-chapter, TTS-friendly summary published in this repository’s Docusaurus Books course. Use when asked to summarize a book or add a book summary to docs/books.'
+description: 'Turn an epub, PDF, or text book into a chapter-by-chapter summary published in this repository’s Docusaurus Books course—full TTS-friendly narrative depth for dense works, or distilled core thesis plus concrete examples for mass-market layman books. Use when asked to summarize a book or add a book summary to docs/books.'
 ---
 
 # Book to Audio Summary
@@ -82,18 +82,60 @@ not a directory of chapter pages.
     `_category_.json` and summaries. Do not assume a path, module, route, or
     sidebar position.
 
-3. **Inventory the book before drafting.** List every preface, introduction,
+3. **Classify the book's density and choose the summary mode.** Before drafting,
+   decide whether the book belongs in **Full narrative mode** or **Distilled
+   mode** (unless the user explicitly specifies one):
+
+   - **Full narrative mode (dense books):** Use for biographies, histories,
+     technical, scientific, or engineering books, primary-source classics, and
+     information-dense nonfiction (for example, *Einstein*, *The Soul of a New
+     Machine*, *Walt Disney*, *The Wealth of Nations*, or *The Nvidia Way*).
+     Preserve full causal sequences, turning points, caveats, and flowing
+     TTS-friendly prose.
+   - **Distilled mode (mass-market / layman books):** Use for broadly popular
+     books written for an ordinary general audience across every education
+     level—such as viral pop-finance, pop-psychology, self-help, or airport
+     bestsellers where each chapter stretches one straightforward idea across
+     pages of repetitive anecdotes and motivational padding (for example, *The
+     Psychology of Money*, *Atomic Habits*, *Rich Dad Poor Dad*, or *Think and
+     Grow Rich*). Detect these by combining three signals:
+     1. *Broad layman audience:* widely read across all education levels with
+        zero domain background assumed and basic concepts over-explained.
+     2. *Low insight-to-word ratio:* each chapter boils down to a single core
+        point surrounded by verbose filler, repetition, or folksy storytelling.
+     3. *Standalone chapters:* chapters read like padded blog posts rather than
+        a dense, cumulative narrative or technical argument.
+     Popularity alone does not trigger Distilled mode—a famous biography like
+     *Steve Jobs* or a landmark treatise like *The Wealth of Nations* is
+     fact-dense and stays in Full narrative mode.
+
+   When **Distilled mode** applies:
+   - Strip out all verbose filler, motivational padding, repetitive stories, and
+     patronizing definitions of everyday concepts (for example, never define
+     "bear market," "inflation," "leverage," or "401(k)" for a sharp reader).
+   - Keep one `##` section per chapter or major section matching the source map.
+   - For each chapter, write **the whole point** in one or two direct,
+     plain-English sentences, followed by **two or three concrete examples**
+     (preserving real names, numbers, and mechanisms from the book).
+   - Rephrase freely into crisp, straightforward language rather than echoing
+     the book's padded style.
+   - Note in `docs/books/intro.md` that the summary is condensed to core points
+     and examples (see `docs/books/22-morgan-housel/the-psychology-of-money.md`
+     as the reference template).
+
+4. **Inventory the book before drafting.** List every preface, introduction,
    part, chapter, appendix, and conclusion. Build an explicit source map that
    pairs each planned `##` section with its exact extracted source file or spine
    item. Record the central argument, important stories, evidence, tensions,
    and caveats for every section in a short evidence ledger before drafting.
    Never infer chapter boundaries from filename order alone, and never move a
-   fact from an adjacent source into the current section. Do not impose a total
-   duration, word budget, or uniform chapter length. Let each section take the
-   space its substance requires; completeness and narrative context outrank
-   brevity.
+   fact from an adjacent source into the current section. In Full narrative mode,
+   do not impose a total duration, word budget, or uniform chapter length—let
+   each section take the space its substance requires so completeness and
+   narrative context outrank brevity. In Distilled mode, keep every section
+   tightly focused on the chapter's thesis plus its strongest concrete examples.
 
-4. **Extract into the ignored research cache.**
+5. **Extract into the ignored research cache.**
     - Prefer `ebook-convert` (Calibre) or `pandoc` for epub conversion.
     - If neither exists and installation is unavailable, unzip the epub, read its
        `.opf` manifest and spine, and strip HTML from spine items in reading order.
@@ -106,21 +148,27 @@ not a directory of chapter pages.
     - Preserve source material only in `.cache/book-summaries/<book-slug>/`.
        Do not publish raw third-party book text.
 
-5. **Draft and review one representative section first.** Choose a structurally
+6. **Draft and review one representative section first.** Choose a structurally
    demanding chapter with multiple stories, evidence, figures, or caveats. Draft
    it from its exact source and evidence ledger, then compare it back to the
-   source before scaling. The sample passes only if it preserves the chapter's
-   argument, causal sequence, memorable cases, counterevidence, and limits. A
-   polished but shallow synopsis is a failed sample.
+   source before scaling. In Full narrative mode, the sample passes only if it
+   preserves the chapter's argument, causal sequence, memorable cases,
+   counterevidence, and limits (a polished but shallow synopsis fails). In
+   Distilled mode, the sample passes only if it cuts all verbose filler while
+   capturing the exact core thesis and two or three concrete, accurate examples
+   in sharp, straightforward language.
 
-6. **Draft remaining chapter sections independently.** Write temporary files as
+7. **Draft remaining chapter sections independently.** Write temporary files as
     `.cache/book-summaries/<book-slug>/chapters/NN-title.md`, each beginning with
-   one `##` heading. Use flowing prose suitable for TTS. Preserve the book's
-   reasoning and the sequence that makes it intelligible. Include the important
-   origin story, turning points, setbacks, decisions, and concrete examples in
-   each chapter rather than collapsing them into a lesson list. Preserve
+   one `##` heading. In Full narrative mode, use flowing prose suitable for TTS,
+   preserve the book's reasoning and sequence, include the important origin
+   story, turning points, setbacks, decisions, and concrete examples in each
+   chapter rather than collapsing them into a lesson list, and preserve
    tensions, caveats, uncertainty, and meaningful contradictions between the
-   subject's recollection and the surrounding evidence. Use short verbatim
+   subject's recollection and surrounding evidence. In Distilled mode, write one
+   crisp thesis statement (`**The point:** ...`) plus two or three tight
+   bulleted examples with real names and figures—no fluff, no motivational
+   filler, and no hand-holding explanations of basic terms. Use short verbatim
    quotations sparingly and only when the wording is verified; otherwise
    paraphrase. Follow the readability rules below in every draft:
 
@@ -145,40 +193,44 @@ not a directory of chapter pages.
      who they are in a few words (for example, "the American physicists Albert
      Michelson and Edward Morley, whose 1887 light-speed experiment..." rather
      than dropping "Michelson and Morley" bare).
-   - **Briefly explain specialized terms in parentheses.** Write for a general
-     reader, not a scientist, engineer, or specialist. Whenever a specialized
-     scientific, technical, financial, legal, or historical term appears (such
-     as general relativity, the ether, Maxwell's equations, microcode, or
-     RLHF), add a short plain-English explanation in parentheses right where it
-     appears—like helpful movie subtitles that give instant context without
-     breaking the flow (for example, "general relativity (Einstein's theory
-     that gravity is the bending of space and time)" or "the ether (an
-     invisible substance scientists once thought carried light waves)").
+   - **Briefly explain genuinely specialized terms in parentheses (Full
+     narrative mode only).** Whenever an unfamiliar scientific, technical,
+     legal, or historical term appears (such as general relativity, the ether,
+     Maxwell's equations, microcode, or RLHF), add a short plain-English
+     explanation in parentheses right where it appears (for example, "general
+     relativity (Einstein's theory that gravity is the bending of space and
+     time)"). Never add patronizing definitions for ordinary or widely known
+     terms (such as stocks, inflation, bear market, or retirement accounts), and
+     skip hand-holding definitions altogether in Distilled mode.
 
-7. **Audit completeness before assembly.** Compare every draft against its own
-   evidence ledger and exact source item. Check that named cases are explained,
-   not merely listed; pivotal decisions include the options and constraints;
-   empirical claims retain their population and limitations; and contradictory
-   evidence is not silently resolved. Verify that the draft count, order, and
+8. **Audit completeness before assembly.** Compare every draft against its own
+   evidence ledger and exact source item. Check that named cases and numbers are
+   accurate; in Full narrative mode, verify that named cases are explained
+   rather than merely listed, pivotal decisions include options and constraints,
+   empirical claims retain their population and limitations, and contradictory
+   evidence is not silently resolved. In Distilled mode, verify that no chapter
+   bloat crept back in and every example's numbers, names, and claims match the
+   source. Verify that the draft count, order, and
    headings match the source map exactly. Parallel research notes are leads,
    not authority: recheck every integrated detail against the primary extracted
    chapter, especially when several chapters were analyzed in one batch.
 
-8. **Assemble one Docusaurus document.** Copy and configure
+9. **Assemble one Docusaurus document.** Copy and configure
     [merge_chapters.sh](./scripts/merge_chapters.sh) in the book's cache folder,
    then run it to write the final page into `docs/books/NN-subject/`.
     Review the assembled result for narrative continuity. Do not publish the
     temporary chapter files or merge script.
 
-9. **Normalize Markdown without rewriting prose.** Ensure every heading starts
+10. **Normalize Markdown without rewriting prose.** Ensure every heading starts
     on its own line and search for joined boundaries such as `.## Heading`.
     Escape currency dollar signs as `\$` so remark-math does not interpret prose
     between prices as inline math; do not escape genuine math delimiters. Avoid
-    emoji, horizontal rules inside the body, label-heavy lists, and bold labels
-    such as `**Quote:**`. Book summaries are reference pages and do not need
-    widgets, exercises, recaps, or quizzes.
+    emoji, horizontal rules inside the body, and unnecessary bold labels such as
+    `**Quote:**` (in Distilled mode, a clean `**The point:**` plus 2–3 bulleted
+    examples per chapter is expected). Book summaries are reference pages and do
+    not need widgets, exercises, recaps, or quizzes.
 
-10. **Update repository navigation and totals.**
+11. **Update repository navigation and totals.**
     - Add or update the module `_category_.json` when needed.
    - Add the book under its module in `docs/books/intro.md`.
     - After the prose is complete, calculate its descriptive reading time at
@@ -188,7 +240,7 @@ not a directory of chapter pages.
     - Update the book and subject counts plus description in `docs/index.mdx`.
        The navbar/footer already link to the Books course and normally need no edit.
 
-11. **Validate the published result.** Audit heading boundaries and unescaped
+12. **Validate the published result.** Audit heading boundaries and unescaped
     currency first, then run `pnpm typecheck` and `pnpm build`. Confirm the new
     route exists under `build/`, the book appears in the generated module index
    and sidebar, and previous/next navigation resolves. Programmatically compare
